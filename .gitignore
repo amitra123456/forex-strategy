@@ -17,9 +17,11 @@ trading/models/
 research/models/
 research/oof_cache/
 
-# 3. Legacy, Scratch, Raw & Runtime Logs
+# 3. Legacy, Scratch, Visual Overlays & Runtime Logs
 15m_system/
 h1_strategy/
+indicators/
+tradingview/
 scratch/
 raw/
 logs/
