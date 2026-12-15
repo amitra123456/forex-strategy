@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-09-28T04:04:36.447203+00:00",
+  "config_1_prod_m1_only": {
+    "trades": 456,
+    "win_rate": 74.1,
+    "profit_factor": 4.04,
+    "total_pips": 3872.9,
+    "max_drawdown_pips": 72.6,
+    "sharpe": 19.51,
+    "signals_generated": 457,
+    "signals_vetoed": 0,
+    "veto_rate": 0.0
+  },
+  "config_2_prod_m1_prod_m3": {
+    "trades": 251,
+    "win_rate": 85.7,
+    "profit_factor": 9.58,
+    "total_pips": 3315.8,
+    "max_drawdown_pips": 54.4,
+    "sharpe": 31.38,
+    "signals_generated": 1124,
+    "signals_vetoed": 873,
+    "veto_rate": 77.7
+  },
+  "config_3_research_m1_only": {
+    "trades": 607,
+    "win_rate": 62.8,
+    "profit_factor": 2.24,
+    "total_pips": 3176.4,
+    "max_drawdown_pips": 155.1,
+    "sharpe": 11.1,
+    "signals_generated": 608,
+    "signals_vetoed": 0,
+    "veto_rate": 0.0
+  },
+  "config_4_research_m1_research_m3": {
+    "trades": 309,
+    "win_rate": 70.9,
+    "profit_factor": 3.21,
+    "total_pips": 2598.3,
+    "max_drawdown_pips": 134.7,
+    "sharpe": 16.15,
+    "signals_generated": 1743,
+    "signals_vetoed": 1434,
+    "veto_rate": 82.3
+  }
+}

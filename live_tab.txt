@@ -1,0 +1,40 @@
+with tab_live:
+    @st.dialog("⚠️ Confirm Position Closure")
+    def confirm_close_dialog(ticket_num: int):
+        positions = get_mt5_open_positions()
+        target_pos = next((p for p in positions if p["ticket"] == ticket_num), None)
+        if not target_pos:
+            st.warning(f"Position #{ticket_num} is no longer open in MT5.")
+            if st.button("Close", use_container_width=True):
+                st.rerun()
+            return
+
+        st.markdown(f"Are you sure you want to market close ticket **#{ticket_num}**?")
+        pnl_col = "#10b981" if target_pos["profit"] >= 0 else "#ef4444"
+        st.markdown(f"""
+        <div style='background:#111827; border:1px solid #374151; border-radius:6px; padding:10px 14px; margin:10px 0; font-size:0.85rem;'>
+            <div><b>Instrument:</b> <span style='color:#38bdf8;'>{target_pos['symbol']}</span></div>
+            <div><b>Order Side:</b> <span style='font-weight:700;'>{target_pos['type']}</span></div>
+            <div><b>Volume:</b> {target_pos['volume']:.2f} Lots</div>
+            <div><b>Entry Price:</b> {target_pos['price_open']:.5f}</div>
+            <div><b>Current Price:</b> {target_pos['price_current']:.5f}</div>
+            <div><b>Floating PnL:</b> <b style='color:{pnl_col};'>{target_pos['pips']:+.1f} pips (${target_pos['profit']:+,.2f})</b></div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        c_yes, c_no = st.columns(2)
+        with c_yes:
+            if st.button("🚨 Yes, Close Position", type="primary", use_container_width=True, key=f"btn_confirm_close_{ticket_num}"):
+                ok, c_msg = close_mt5_position(ticket_num)
+                if ok:
+                    st.success(c_msg)
+                else:
+                    st.error(c_msg)
+                st.rerun()
+        with c_no:
+            if st.button("Cancel", use_container_width=True, key=f"btn_cancel_close_{ticket_num}"):
+                st.rerun()
+
+    @st.dialog("🚨 Confirm Emergency Flatten All")
+    def confirm_flatten_all_dialog():
+        positions = get_mt5_open_positions()

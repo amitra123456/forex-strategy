@@ -1,0 +1,68 @@
+# ==============================================================================
+# ANT_FOREX .gitignore — Keep Strategy Code, Docs, Configs & Tests Lean (~20 MB)
+# ==============================================================================
+
+# 1. Bulk Historical Datasets & Runtime Caches (2.8+ GB)
+data/*
+!data/*.py
+!data/forex_params.db
+!data/goal_eurusd_gbpjpy/
+data/goal_eurusd_gbpjpy/*
+!data/goal_eurusd_gbpjpy/cftc_cot_fx_2014_2026.parquet
+
+# 2. Legacy / Research Binary Models & Caches (keep only 61 KB live GBPJPY bundle)
+models/*
+!models/gbpjpy_purged_wf_lgbm_2026h2.joblib
+trading/models/
+research/models/
+research/oof_cache/
+
+# 3. Legacy, Scratch, Raw & Runtime Logs
+15m_system/
+scratch/
+raw/
+logs/
+AG/
+catboost_info/
+
+# 4. Runtime Mutable State, Telemetry & Backups
+trading/telemetry_*.json
+trading/*_state.json
+trading/live_engine.log
+trading/*.bak*
+
+# 5. Large Binary / Generated Formats (with explicit runtime exceptions)
+*.parquet
+!data/goal_eurusd_gbpjpy/cftc_cot_fx_2014_2026.parquet
+*.csv
+*.pkl
+*.joblib
+!models/gbpjpy_purged_wf_lgbm_2026h2.joblib
+*.npz
+*.png
+*.jpg
+*.jpeg
+*.xlsx
+*.log
+*.jsonl
+*.db
+!data/forex_params.db
+*.sqlite*
+*.bak*
+*.pre_*
+*.old_*
+*.tmp
+
+# 6. Python / IDE / OS / Secrets
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

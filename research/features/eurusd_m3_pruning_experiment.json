@@ -1,0 +1,98 @@
+[
+  {
+    "Feature_Set": "8_Features (Ultra-Compact)",
+    "Regularization": "Standard_Reg",
+    "Num_Features": 8,
+    "IS_AUC": 0.7062,
+    "OOS_AUC": 0.6348,
+    "AUC_Gap": "10.11%",
+    "OOS_Trades": 15371,
+    "OOS_WinRate": 67.51,
+    "OOS_Net_R": 6766.6,
+    "Profit_Factor": 2.35
+  },
+  {
+    "Feature_Set": "8_Features (Ultra-Compact)",
+    "Regularization": "Hardened_Reg",
+    "Num_Features": 8,
+    "IS_AUC": 0.6655,
+    "OOS_AUC": 0.631,
+    "AUC_Gap": "5.18%",
+    "OOS_Trades": 15513,
+    "OOS_WinRate": 67.14,
+    "OOS_Net_R": 6705.67,
+    "Profit_Factor": 2.32
+  },
+  {
+    "Feature_Set": "12_Features (Elite Orthogonal)",
+    "Regularization": "Standard_Reg",
+    "Num_Features": 12,
+    "IS_AUC": 0.7289,
+    "OOS_AUC": 0.6234,
+    "AUC_Gap": "14.47%",
+    "OOS_Trades": 15422,
+    "OOS_WinRate": 67.31,
+    "OOS_Net_R": 6724.13,
+    "Profit_Factor": 2.33
+  },
+  {
+    "Feature_Set": "12_Features (Elite Orthogonal)",
+    "Regularization": "Hardened_Reg",
+    "Num_Features": 12,
+    "IS_AUC": 0.6703,
+    "OOS_AUC": 0.6212,
+    "AUC_Gap": "7.32%",
+    "OOS_Trades": 15530,
+    "OOS_WinRate": 67.13,
+    "OOS_Net_R": 6710.0,
+    "Profit_Factor": 2.31
+  },
+  {
+    "Feature_Set": "16_Features (Extended)",
+    "Regularization": "Standard_Reg",
+    "Num_Features": 16,
+    "IS_AUC": 0.7324,
+    "OOS_AUC": 0.632,
+    "AUC_Gap": "13.71%",
+    "OOS_Trades": 15392,
+    "OOS_WinRate": 67.5,
+    "OOS_Net_R": 6771.2,
+    "Profit_Factor": 2.35
+  },
+  {
+    "Feature_Set": "16_Features (Extended)",
+    "Regularization": "Hardened_Reg",
+    "Num_Features": 16,
+    "IS_AUC": 0.6752,
+    "OOS_AUC": 0.6238,
+    "AUC_Gap": "7.61%",
+    "OOS_Trades": 15530,
+    "OOS_WinRate": 67.13,
+    "OOS_Net_R": 6710.0,
+    "Profit_Factor": 2.31
+  },
+  {
+    "Feature_Set": "22_Features (Legacy Orthogonal)",
+    "Regularization": "Standard_Reg",
+    "Num_Features": 22,
+    "IS_AUC": 0.7291,
+    "OOS_AUC": 0.6253,
+    "AUC_Gap": "14.24%",
+    "OOS_Trades": 15444,
+    "OOS_WinRate": 67.32,
+    "OOS_Net_R": 6736.27,
+    "Profit_Factor": 2.33
+  },
+  {
+    "Feature_Set": "22_Features (Legacy Orthogonal)",
+    "Regularization": "Hardened_Reg",
+    "Num_Features": 22,
+    "IS_AUC": 0.673,
+    "OOS_AUC": 0.6226,
+    "AUC_Gap": "7.49%",
+    "OOS_Trades": 15527,
+    "OOS_WinRate": 67.13,
+    "OOS_Net_R": 6708.73,
+    "Profit_Factor": 2.31
+  }
+]

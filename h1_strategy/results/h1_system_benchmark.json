@@ -1,0 +1,19 @@
+{
+  "one_year": {
+    "trades": 259,
+    "win_rate_pct": 81.85,
+    "profit_factor": 9.77,
+    "total_pips": 6439.6,
+    "net_pnl": 12879.39,
+    "max_dd_pips": 71.7
+  },
+  "all_history": {
+    "trades": 1456,
+    "win_rate_pct": 76.85,
+    "profit_factor": 5.28,
+    "total_pips": 38744.4,
+    "net_pnl": 77487.23,
+    "max_dd_pips": 149.3
+  },
+  "evaluated_at": "2026-09-26 10:37:16 UTC"
+}

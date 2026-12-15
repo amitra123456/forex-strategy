@@ -1,0 +1,88 @@
+{
+  "strategy_name": "USDCAD_5Tier_Hybrid_Asymmetric_Elite_3_Champion",
+  "symbol": "USDCAD",
+  "timeframe": "M15",
+  "status": "APPROVED_RESEARCH_CHAMPION",
+  "saved_at": "2026-10-06T19:15:00Z",
+  "governance": {
+    "production_lock": "RESEARCH_STAGING",
+    "temporal_validation": "STRICT_ZERO_LEAKAGE_TRAIN_2014_2021_BLIND_OOS_2022_2026",
+    "breakeven_protection": "PERMANENTLY_DISABLED_BY_DESIGN",
+    "sunday_reopen_blackout": "NO_TRADES_BEFORE_MONDAY_00_00_UTC",
+    "friday_auto_liquidation": "15:45 America/New_York"
+  },
+  "risk_and_geometry": {
+    "sl_mult": 1.5,
+    "tp_mult": 4.5,
+    "reward_to_risk_ratio": 3.0,
+    "max_hold_bars": 32,
+    "max_hold_hours": 8.0,
+    "pip_multiplier": 10000.0,
+    "breakeven_enabled": false
+  },
+  "model_dependencies": {
+    "mtf_5tier_bundle": "research/models/USDCAD_MTF_5TIER_12Y_models.joblib",
+    "m1_momentum_model": "models/lgbm_usdcad_m15_hl540d.joblib"
+  },
+  "core_engine": {
+    "architecture": "5_TIER_MTF_HYBRID_W1_D1_H4_H1_M15",
+    "active_setups": [
+      "BULL_BULL_BULL",
+      "BEAR_BEAR_BEAR",
+      "BULL_BULL_BEAR"
+    ],
+    "pruned_setups": [
+      {
+        "setup": "BEAR_BEAR_BULL",
+        "reason": "Empirical drag: -107.5 R over 12Y and -74.8 R in Blind OOS (27.7% WR, 0.76 PF). Pruning saves 440 losing trades and boosts OOS Net Alpha by +74.8 R."
+      }
+    ],
+    "transitions_logic": {
+      "BULL_BULL_BULL": "Prev: BULL_BULL_BULL_BEAR -> Curr: BULL_BULL_BULL_BULL (Pro-Trend Bull Continuation)",
+      "BEAR_BEAR_BEAR": "Prev: BEAR_BEAR_BEAR_BULL -> Curr: BEAR_BEAR_BEAR_BEAR (Pro-Trend Bear Continuation)",
+      "BULL_BULL_BEAR": "Prev: BULL_BULL_BEAR_BEAR -> Curr: BULL_BULL_BEAR_BULL (H1 Pullback Dip in Macro Bull Trend)"
+    }
+  },
+  "microstructure_confirmation": {
+    "m1_filter_enabled": false,
+    "recommended_mode": "UNFILTERED_OR_NATIVE_TIER5",
+    "rationale": "Loss Forensics revealed legacy M1 LightGBM outputs compressed probabilities (0.38-0.55, mean 0.47) when macro inputs default to zero, filtering out +145 R of OOS winners and starving volume. Unfiltered execution delivers +836.4 R (12Y) and +109.1 R (OOS)."
+  },
+  "daily_200_ema_wall_shield": {
+    "enabled": false,
+    "buffer_atr": 0.0,
+    "rationale": "Empirical audit shows trades within 1.0 ATR of D1 200 EMA generate +83.4 R (1.18 PF). USD/CAD breaks through daily EMA boundaries. Blocking them removes +83.4 R of net profit."
+  },
+  "session_window_profiles": {
+    "profile_a_london_ny_overlap": {
+      "name": "London / NY Overlap (07:00-16:30 UTC)",
+      "start_hour_utc": 7.0,
+      "end_hour_utc": 16.5,
+      "expected_12y_stats": {
+        "trades": 3734,
+        "win_rate": 0.377,
+        "profit_factor": 1.37,
+        "net_alpha_r": 836.4,
+        "max_drawdown_r": 32.0,
+        "blind_oos_wr": 0.330,
+        "blind_oos_pf": 1.12,
+        "blind_oos_r": 109.1
+      }
+    },
+    "profile_b_north_america_core": {
+      "name": "North American Core (12:00-20:00 UTC)",
+      "start_hour_utc": 12.0,
+      "end_hour_utc": 20.0,
+      "expected_12y_stats": {
+        "trades": 2749,
+        "win_rate": 0.438,
+        "profit_factor": 1.43,
+        "net_alpha_r": 604.4,
+        "max_drawdown_r": 31.9,
+        "blind_oos_wr": 0.383,
+        "blind_oos_pf": 1.13,
+        "blind_oos_r": 77.5
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "setup":"1. 4-TF Harmonic (D1+ H4- H1+ -> M15 Turn)",
+    "oos_trades":118,
+    "oos_wr":35.6,
+    "oos_pf":0.79,
+    "oos_net_r":-15.54,
+    "oos_max_dd":22.53,
+    "all_pf":0.71,
+    "all_net_r":-72.43
+  },
+  {
+    "setup":"2. 4-TF Classic Pullback (D1+ H4+ H1- -> M15 Turn)",
+    "oos_trades":148,
+    "oos_wr":48.6,
+    "oos_pf":1.28,
+    "oos_net_r":20.54,
+    "oos_max_dd":7.2,
+    "all_pf":1.16,
+    "all_net_r":48.84
+  },
+  {
+    "setup":"2b. 4-TF Classic Pullback + Candle Conf",
+    "oos_trades":36,
+    "oos_wr":52.8,
+    "oos_pf":1.54,
+    "oos_net_r":8.68,
+    "oos_max_dd":4.64,
+    "all_pf":1.18,
+    "all_net_r":13.36
+  },
+  {
+    "setup":"3. 3-TF Pro-H4 Dip (H4+ H1- -> M15 Turn)",
+    "oos_trades":275,
+    "oos_wr":44.0,
+    "oos_pf":1.06,
+    "oos_net_r":8.95,
+    "oos_max_dd":19.11,
+    "all_pf":1.07,
+    "all_net_r":40.61
+  },
+  {
+    "setup":"3b. 3-TF Pro-H4 Dip + Candle Conf",
+    "oos_trades":59,
+    "oos_wr":50.8,
+    "oos_pf":1.38,
+    "oos_net_r":10.82,
+    "oos_max_dd":6.22,
+    "all_pf":1.14,
+    "all_net_r":18.24
+  },
+  {
+    "setup":"4. 3-TF Pro-D1 H4-Dip (D1+ H4- -> M15 Turn)",
+    "oos_trades":292,
+    "oos_wr":42.8,
+    "oos_pf":1.02,
+    "oos_net_r":2.95,
+    "oos_max_dd":19.44,
+    "all_pf":0.88,
+    "all_net_r":-59.91
+  },
+  {
+    "setup":"5. 3-TF Pro-D1 H1-Dip (D1+ H1- -> M15 Turn)",
+    "oos_trades":339,
+    "oos_wr":48.4,
+    "oos_pf":1.27,
+    "oos_net_r":45.29,
+    "oos_max_dd":19.07,
+    "all_pf":1.1,
+    "all_net_r":59.78
+  },
+  {
+    "setup":"5b. 3-TF Pro-D1 H1-Dip + Candle Conf",
+    "oos_trades":88,
+    "oos_wr":45.5,
+    "oos_pf":1.08,
+    "oos_net_r":3.84,
+    "oos_max_dd":9.88,
+    "all_pf":1.01,
+    "all_net_r":2.16
+  },
+  {
+    "setup":"6. 4-TF Deep Value (D1+ H4- H1- -> M15 Turn)",
+    "oos_trades":195,
+    "oos_wr":47.7,
+    "oos_pf":1.23,
+    "oos_net_r":23.14,
+    "oos_max_dd":16.5,
+    "all_pf":1.05,
+    "all_net_r":14.89
+  },
+  {
+    "setup":"7. 4-TF Full Trend (D1+ H4+ H1+ -> M15 Turn)",
+    "oos_trades":143,
+    "oos_wr":37.8,
+    "oos_pf":0.8,
+    "oos_net_r":-16.38,
+    "oos_max_dd":18.29,
+    "all_pf":1.06,
+    "all_net_r":20.5
+  }
+]

@@ -1,0 +1,64 @@
+{
+    "USDCAD": {
+        "params": {
+            "min_bar0_atr": 2.2,
+            "min_vol_ratio": 2.0,
+            "bb_level": 2.5,
+            "min_wick_ratio": 0.35,
+            "sl_buffer_pips": 5.0,
+            "target_mode": "RETRACE_70"
+        },
+        "IS": {
+            "trades": 161,
+            "win_rate": 57.1,
+            "net_pips": 258.7,
+            "profit_factor": 1.328,
+            "total_r": 10.12
+        },
+        "OOS": {
+            "trades": 39,
+            "win_rate": 61.5,
+            "net_pips": -58.0,
+            "profit_factor": 0.753,
+            "total_r": 0.35
+        },
+        "Full_4Y": {
+            "trades": 200,
+            "win_rate": 58.0,
+            "net_pips": 200.7,
+            "profit_factor": 1.196,
+            "total_r": 10.47
+        }
+    },
+    "AUDUSD": {
+        "params": {
+            "min_bar0_atr": 2.2,
+            "min_vol_ratio": 2.0,
+            "bb_level": 2.5,
+            "min_wick_ratio": 0.35,
+            "sl_buffer_pips": 5.0,
+            "target_mode": "RETRACE_70"
+        },
+        "IS": {
+            "trades": 100,
+            "win_rate": 67.0,
+            "net_pips": 270.8,
+            "profit_factor": 1.745,
+            "total_r": 8.21
+        },
+        "OOS": {
+            "trades": 45,
+            "win_rate": 77.8,
+            "net_pips": 112.8,
+            "profit_factor": 1.744,
+            "total_r": 9.28
+        },
+        "Full_4Y": {
+            "trades": 145,
+            "win_rate": 70.3,
+            "net_pips": 383.6,
+            "profit_factor": 1.745,
+            "total_r": 17.5
+        }
+    }
+}

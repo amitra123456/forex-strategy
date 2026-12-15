@@ -1,0 +1,44 @@
+{
+  "pair": "EURJPY",
+  "timeframe": "M15",
+  "zero_leakage_audit": {
+    "purge_air_gap_days": 7,
+    "in_sample_training_end": "2025-05-24 23:59:59+00:00",
+    "out_of_sample_start": "2025-06-01 00:00:00+00:00",
+    "verification_status": "AIRTIGHT_ZERO_LEAKAGE"
+  },
+  "champion_cfg": {
+    "M1_BULL_THR": 0.6,
+    "M1_BEAR_THR": 0.4,
+    "M3_THR": 0.5,
+    "SL_ATR_MULT": 1.8,
+    "TP_ATR_MULT": 2.5,
+    "MAX_HOLD_BARS": 16,
+    "SPREAD_PIPS": 1.2
+  },
+  "filter": "NONE (All 24 Hours / 24/7 trading)",
+  "in_sample": {
+    "trades": 1267,
+    "win_rate": 72.5,
+    "net_pips": 15325.8,
+    "total_r": 782.32,
+    "profit_factor": 3.576,
+    "max_dd_pips": 176.3
+  },
+  "out_of_sample": {
+    "trades": 681,
+    "win_rate": 62.6,
+    "net_pips": 3048.2,
+    "total_r": 248.31,
+    "profit_factor": 1.833,
+    "max_dd_pips": 171.7
+  },
+  "full_4y": {
+    "trades": 1947,
+    "win_rate": 69.0,
+    "net_pips": 18353.6,
+    "total_r": 1029.32,
+    "profit_factor": 2.91,
+    "max_dd_pips": 176.3
+  }
+}

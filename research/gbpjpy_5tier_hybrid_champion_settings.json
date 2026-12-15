@@ -1,0 +1,89 @@
+{
+  "strategy_name": "GBPJPY_5Tier_Hybrid_Intraday_Champion",
+  "symbol": "GBPJPY",
+  "timeframe": "M15",
+  "status": "APPROVED_RESEARCH_CHAMPION",
+  "saved_at": "2026-10-06T19:10:00Z",
+  "governance": {
+    "production_lock": "RESEARCH_STAGING",
+    "temporal_validation": "STRICT_ZERO_LEAKAGE_TRAIN_2014_2021_BLIND_OOS_2022_2026",
+    "breakeven_protection": "PERMANENTLY_DISABLED_BY_DESIGN",
+    "sunday_reopen_blackout": "NO_TRADES_BEFORE_MONDAY_00_00_UTC",
+    "friday_auto_liquidation": "15:45 America/New_York"
+  },
+  "risk_and_geometry": {
+    "sl_mult": 1.5,
+    "tp_mult": 4.5,
+    "reward_to_risk_ratio": 3.0,
+    "max_hold_bars": 32,
+    "max_hold_hours": 8.0,
+    "pip_multiplier": 100.0,
+    "breakeven_enabled": false
+  },
+  "model_dependencies": {
+    "mtf_5tier_bundle": "research/models/GBPJPY_MTF_5TIER_12Y_models.joblib",
+    "m1_momentum_model": "models/lgbm_gbpjpy_m15.joblib"
+  },
+  "core_engine": {
+    "architecture": "5_TIER_MTF_HYBRID_W1_D1_H4_H1_M15",
+    "active_setups": [
+      "BULL_BULL_BULL",
+      "BEAR_BEAR_BEAR",
+      "BULL_BULL_BEAR",
+      "BEAR_BEAR_BULL"
+    ],
+    "transitions_logic": {
+      "BULL_BULL_BULL": "Prev: BULL_BULL_BULL_BEAR -> Curr: BULL_BULL_BULL_BULL (Full Bull Alignment)",
+      "BEAR_BEAR_BEAR": "Prev: BEAR_BEAR_BEAR_BULL -> Curr: BEAR_BEAR_BEAR_BEAR (Full Bear Alignment)",
+      "BULL_BULL_BEAR": "Prev: BULL_BULL_BEAR_BEAR -> Curr: BULL_BULL_BEAR_BULL (H1 Pullback Bull Resumption)",
+      "BEAR_BEAR_BULL": "Prev: BEAR_BEAR_BULL_BULL -> Curr: BEAR_BEAR_BULL_BEAR (H1 Pullback Bear Resumption)"
+    }
+  },
+  "microstructure_confirmation": {
+    "m1_filter_enabled": true,
+    "m1_threshold_long": 0.50,
+    "m1_threshold_short": 0.50,
+    "high_conviction_threshold": 0.60,
+    "elite_conviction_threshold": 0.70,
+    "rationale": "M1 Filter transforms Modern Blind OOS performance from +41.1 R (PF 1.06) to +198.4 R (PF 1.61) on P>=0.50, and +124.4 R (PF 3.40, 59.4% WR) on High Conviction P>=0.60."
+  },
+  "daily_200_ema_wall_shield": {
+    "enabled": true,
+    "buffer_atr": 1.0,
+    "rationale": "Empirical audit reveals GBP/JPY experiences severe rejection at the D1 200 EMA in Modern OOS (PF 0.67, -21.2 R loss). Enabling Wall Shield prevents toxic wall collisions and raises OOS PF from 1.61 to 1.66."
+  },
+  "session_window_profiles": {
+    "profile_core_london_ny": {
+      "name": "London/NY Intraday Core (Recommended)",
+      "start_time_utc": "07:00",
+      "end_time_utc": "16:30",
+      "expected_12y_stats": {
+        "trades": 1761,
+        "win_rate": 0.436,
+        "profit_factor": 1.59,
+        "net_alpha_r": 557.5,
+        "max_drawdown_r": 19.4,
+        "blind_oos_wr": 0.467,
+        "blind_oos_pf": 1.66,
+        "blind_oos_r": 192.6,
+        "blind_oos_max_dd_r": 19.4
+      }
+    },
+    "profile_high_conviction": {
+      "name": "High Conviction Sniper (P >= 0.60 + Wall Shield)",
+      "start_time_utc": "07:00",
+      "end_time_utc": "16:30",
+      "expected_12y_stats": {
+        "trades": 469,
+        "win_rate": 0.473,
+        "profit_factor": 1.94,
+        "net_alpha_r": 215.6,
+        "max_drawdown_r": 14.0,
+        "blind_oos_wr": 0.600,
+        "blind_oos_pf": 3.43,
+        "blind_oos_r": 111.2,
+        "blind_oos_max_dd_r": 4.0
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "symbol": "EURUSD",
+  "strategy_name": "Combo 2 Ultra-High Win Rate Dual-Gated Sniper Champion",
+  "status": "PREFERRED_RESEARCH_CHAMPION",
+  "governance_mode": "RESEARCH_STAGING_ONLY",
+  "created_at": "2026-10-04T15:20:00Z",
+  "parameters": {
+    "SNIPER_SETUP": "COMBO_2",
+    "TARGET_MODE": "DYNAMIC_ATR",
+    "TP_ATR_MULT": 2.50,
+    "SL_ATR_MULT": 2.50,
+    "MAX_HOLD_BARS": 32,
+    "M1_MOMENTUM_THR": 0.52,
+    "M3_GATE_THRESH": 0.52,
+    "SESSION_START_UTC": 6,
+    "SESSION_END_UTC": 18,
+    "ENABLE_BREAKEVEN": false,
+    "EXECUTION_MODE": "SINGLE_MARKET"
+  },
+  "signal_logic": {
+    "long_entry": {
+      "mtf_transition": "prev_state == 'BULL_BULL_BEAR_BEAR' and current_state == 'BULL_BULL_BEAR_BULL'",
+      "m1_filter": "p_m1 >= 0.52",
+      "m3_filter": "p_m3_long >= 0.52",
+      "session_filter": "6 <= hour_utc <= 18"
+    },
+    "short_entry": {
+      "mtf_transition": "prev_state == 'BEAR_BEAR_BULL_BULL' and current_state == 'BEAR_BEAR_BULL_BEAR'",
+      "m1_filter": "p_m1 <= 0.48",
+      "m3_filter": "p_m3_short >= 0.52",
+      "session_filter": "6 <= hour_utc <= 18"
+    }
+  },
+  "verified_oos_metrics": {
+    "holdout_candles": 29500,
+    "holdout_duration": "1.22 Years (Sep 2025 to Oct 2026)",
+    "trades": 34,
+    "wins": 24,
+    "losses": 10,
+    "win_rate": "70.59%",
+    "profit_factor": 2.39,
+    "net_return_r": "+13.14 R",
+    "net_return_pips": "+158.9 pips",
+    "max_drawdown_r": "2.00 R",
+    "annualized_sharpe": 9.71,
+    "average_trade_r": "+0.386 R",
+    "return_to_drawdown_ratio": 6.57
+  }
+}

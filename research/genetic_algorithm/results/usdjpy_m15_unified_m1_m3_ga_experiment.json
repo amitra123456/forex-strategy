@@ -1,0 +1,51 @@
+{
+  "symbol": "USDJPY",
+  "architecture": "M1 + Unified M3",
+  "champion_genes": {
+    "sl_atr_mult": 4.91,
+    "tp_atr_mult": 5.62,
+    "max_hold_bars": 30,
+    "long_thresh": 0.541,
+    "short_thresh": 0.442,
+    "unified_threshold": 0.507,
+    "breakeven_trigger_pips": 17.0,
+    "enable_breakeven": false
+  },
+  "in_sample": {
+    "trades": 407,
+    "win_rate_pct": 96.56,
+    "profit_factor": 45.69,
+    "total_pips": 21692.8,
+    "max_dd_pips": 91.4,
+    "max_dd_pct": 182.78,
+    "fitness": 2733.845
+  },
+  "out_of_sample": {
+    "trades": 148,
+    "win_rate_pct": 91.89,
+    "profit_factor": 14.33,
+    "total_pips": 4658.4,
+    "max_dd_pips": 56.3,
+    "max_dd_pct": 112.58,
+    "fitness": 407.085
+  },
+  "one_year_verification": {
+    "net_return_pct": 5.9,
+    "total_pips": 2950.5,
+    "sharpe": 17.53,
+    "max_dd_pct": -0.09,
+    "win_rate_pct": 96.4,
+    "profit_factor": 33.53,
+    "trades": 83,
+    "final_equity": 105901.0,
+    "total_traded_dollar": 261968580.0,
+    "avg_trade_notional": 3156247.95,
+    "win_count": 80,
+    "loss_count": 3,
+    "avg_win_dollar": 76.03,
+    "avg_loss_dollar": 60.47,
+    "win_loss_payoff": 1.26,
+    "total_slippage_cost": 132.8,
+    "spread_pips": 0.8
+  }
+}

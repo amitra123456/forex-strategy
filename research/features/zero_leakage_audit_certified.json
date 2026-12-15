@@ -1,0 +1,15 @@
+{
+  "audit_timestamp": "2026-10-04T18:36:19.670198+00:00",
+  "future_perturbation_test": "100% PASSED",
+  "macro_lag_test": "100% PASSED (lag_days=1)",
+  "m1_oof_is_auc": 0.5416745560270313,
+  "m1_oos_auc": 0.529125005705208,
+  "m1_gap": "2.32%",
+  "m3_is_auc": 0.6090908148494489,
+  "m3_oos_auc": 0.5219774747562153,
+  "m3_gap": "14.30%",
+  "oos_net_r": 1728.8666666666668,
+  "oos_win_rate": 56.96848922655374,
+  "oos_profit_factor": 1.5003955619874578,
+  "verdict": "CERTIFIED_ZERO_LEAKAGE"
+}

@@ -1,0 +1,185 @@
+{
+  "symbol": "XAUUSD",
+  "timestamp_utc": "2026-09-26T16:53:51.786304+00:00",
+  "baseline_in_sample": {
+    "trades": 262,
+    "win_rate_pct": 86.26,
+    "profit_factor": 7.94,
+    "total_pips": 24604.1,
+    "max_dd_pips": 503.0,
+    "max_dd_pct": 503.01,
+    "fitness": 92.628
+  },
+  "baseline_out_of_sample": {
+    "trades": 593,
+    "win_rate_pct": 77.91,
+    "profit_factor": 5.71,
+    "total_pips": 89933.1,
+    "max_dd_pips": 921.1,
+    "max_dd_pct": 921.11,
+    "fitness": 103.934
+  },
+  "champion_genes": {
+    "sl_atr_mult": 4.71,
+    "tp_atr_mult": 7.0,
+    "max_hold_bars": 32,
+    "long_thresh": 0.544,
+    "short_thresh": 0.453,
+    "unified_threshold": 0.451,
+    "breakeven_trigger_pips": 23.6,
+    "enable_breakeven": false
+  },
+  "champion_in_sample": {
+    "trades": 229,
+    "win_rate_pct": 96.94,
+    "profit_factor": 35.22,
+    "total_pips": 49705.0,
+    "max_dd_pips": 322.0,
+    "max_dd_pct": 321.96,
+    "fitness": 523.812
+  },
+  "champion_out_of_sample": {
+    "trades": 395,
+    "win_rate_pct": 90.13,
+    "profit_factor": 16.08,
+    "total_pips": 141292.6,
+    "max_dd_pips": 1349.9,
+    "max_dd_pct": 1349.91,
+    "fitness": 490.889
+  },
+  "wr_retention_pct": 93.0,
+  "delta_vs_baseline": {
+    "win_rate_pct": 10.7,
+    "profit_factor": 27.28,
+    "total_pips": 25100.9
+  },
+  "generational_history": [
+    {
+      "gen": 0,
+      "fitness": 523.8,
+      "win_rate_pct": 96.94,
+      "profit_factor": 35.16,
+      "total_pips": 49702.2,
+      "trades": 229,
+      "genes": {
+        "sl_atr_mult": 4.72,
+        "tp_atr_mult": 7.0,
+        "max_hold_bars": 32,
+        "long_thresh": 0.55,
+        "short_thresh": 0.479,
+        "unified_threshold": 0.451,
+        "breakeven_trigger_pips": 21.5,
+        "enable_breakeven": false
+      }
+    },
+    {
+      "gen": 5,
+      "fitness": 523.8,
+      "win_rate_pct": 96.94,
+      "profit_factor": 35.16,
+      "total_pips": 49702.2,
+      "trades": 229,
+      "genes": {
+        "sl_atr_mult": 4.72,
+        "tp_atr_mult": 7.0,
+        "max_hold_bars": 32,
+        "long_thresh": 0.55,
+        "short_thresh": 0.479,
+        "unified_threshold": 0.451,
+        "breakeven_trigger_pips": 21.5,
+        "enable_breakeven": false
+      }
+    },
+    {
+      "gen": 10,
+      "fitness": 523.8,
+      "win_rate_pct": 96.94,
+      "profit_factor": 35.16,
+      "total_pips": 49702.2,
+      "trades": 229,
+      "genes": {
+        "sl_atr_mult": 4.72,
+        "tp_atr_mult": 7.0,
+        "max_hold_bars": 32,
+        "long_thresh": 0.55,
+        "short_thresh": 0.479,
+        "unified_threshold": 0.451,
+        "breakeven_trigger_pips": 21.5,
+        "enable_breakeven": false
+      }
+    },
+    {
+      "gen": 15,
+      "fitness": 523.8,
+      "win_rate_pct": 96.94,
+      "profit_factor": 35.22,
+      "total_pips": 49705.0,
+      "trades": 229,
+      "genes": {
+        "sl_atr_mult": 4.71,
+        "tp_atr_mult": 7.0,
+        "max_hold_bars": 32,
+        "long_thresh": 0.544,
+        "short_thresh": 0.453,
+        "unified_threshold": 0.451,
+        "breakeven_trigger_pips": 23.6,
+        "enable_breakeven": false
+      }
+    },
+    {
+      "gen": 20,
+      "fitness": 523.8,
+      "win_rate_pct": 96.94,
+      "profit_factor": 35.22,
+      "total_pips": 49705.0,
+      "trades": 229,
+      "genes": {
+        "sl_atr_mult": 4.71,
+        "tp_atr_mult": 7.0,
+        "max_hold_bars": 32,
+        "long_thresh": 0.544,
+        "short_thresh": 0.453,
+        "unified_threshold": 0.451,
+        "breakeven_trigger_pips": 23.6,
+        "enable_breakeven": false
+      }
+    },
+    {
+      "gen": 25,
+      "fitness": 523.8,
+      "win_rate_pct": 96.94,
+      "profit_factor": 35.22,
+      "total_pips": 49705.0,
+      "trades": 229,
+      "genes": {
+        "sl_atr_mult": 4.71,
+        "tp_atr_mult": 7.0,
+        "max_hold_bars": 32,
+        "long_thresh": 0.544,
+        "short_thresh": 0.453,
+        "unified_threshold": 0.451,
+        "breakeven_trigger_pips": 23.6,
+        "enable_breakeven": false
+      }
+    },
+    {
+      "gen": 30,
+      "fitness": 523.8,
+      "win_rate_pct": 96.94,
+      "profit_factor": 35.22,
+      "total_pips": 49705.0,
+      "trades": 229,
+      "genes": {
+        "sl_atr_mult": 4.71,
+        "tp_atr_mult": 7.0,
+        "max_hold_bars": 32,
+        "long_thresh": 0.544,
+        "short_thresh": 0.453,
+        "unified_threshold": 0.451,
+        "breakeven_trigger_pips": 23.6,
+        "enable_breakeven": false
+      }
+    }
+  ],
+  "elapsed_seconds": 9.1
+}

@@ -1,0 +1,26 @@
+{
+    "total_trades": 820,
+    "wins": 519,
+    "losses": 301,
+    "win_rate": "63.29%",
+    "profit_factor": 2.54,
+    "net_pnl": 38693.21,
+    "net_r": 454.74,
+    "avg_win": 122.98,
+    "avg_loss": 83.49,
+    "wl_ratio": 1.47,
+    "max_dd_dollar": -637.39,
+    "max_dd_pct": "-2.69%",
+    "sharpe": 12.18,
+    "loss_speed": {
+        "fast_knives_pct": "34.9%",
+        "medium_pct": "33.9%",
+        "slow_bleeders_pct": "31.2%"
+    },
+    "mfe_distribution": {
+        "mfe_under_02r_pct": "25.2%",
+        "mfe_02_to_05r_pct": "26.6%",
+        "mfe_05_to_10r_pct": "30.9%",
+        "mfe_over_10r_pct": "17.3%"
+    }
+}

@@ -1,0 +1,86 @@
+{
+  "candidate_id": "EURUSD-SNIPER-COMBO2-PULLBACK-REVERSAL",
+  "candidate_name": "Combo 2 Pro-Trend H1 Pullback Reversal",
+  "symbol": "EURUSD",
+  "governance_status": "PREFERRED_RESEARCH_CHAMPION",
+  "registered_at": "2026-10-04T15:12:00Z",
+  "updated_at": "2026-10-04T15:20:00Z",
+  "selection_status": "OFFICIALLY_SELECTED_PREFERRED",
+  "preferred_configuration": {
+    "profile_name": "Ultra-High Win Rate Dual-Gated Champion",
+    "m1_momentum_threshold": 0.52,
+    "m3_attainability_threshold": 0.52,
+    "sl_atr_mult": 2.50,
+    "tp_atr_mult": 2.50,
+    "max_hold_bars": 32,
+    "target_mode": "DYNAMIC_ATR",
+    "active_session": "06:00 to 18:00 UTC",
+    "breakeven_protection": "PERMANENTLY_DISABLED_BY_DESIGN",
+    "oos_metrics": {
+      "trades": 34,
+      "win_rate": "70.6%",
+      "profit_factor": 2.39,
+      "net_return_r": "+13.14 R",
+      "net_return_pips": "+158.9 pips",
+      "max_drawdown_r": "2.00 R",
+      "annualized_sharpe": 9.71
+    }
+  },
+  "thesis": {
+    "higher_timeframe_context": "D1 > 0.50 and H4 > 0.50 (Pro-Trend Multi-Day Alignment)",
+    "pullback_condition": "H1 < 0.50 (Opposing H1 state provides institutional discount pullback / liquidity sweep)",
+    "entry_trigger": "M15 flips Bullish (P(M15) crosses >= 0.50 in active 06:00-18:00 UTC session)",
+    "m1_m3_filtering": "P(M1) >= 0.52 confirms order flow momentum; P(M3) >= 0.52 confirms headroom and neutral/tailwind macro risk",
+    "symmetric_short": "D1 < 0.50, H4 < 0.50, H1 >= 0.50, M15 flips Bearish with P(M1) <= 0.48, P(M3) >= 0.52"
+  },
+  "all_audited_profiles": {
+    "ultra_high_win_rate_preferred": {
+      "sl_atr": 2.50,
+      "tp_atr": 2.50,
+      "theta_m1": 0.52,
+      "theta_m3": 0.52,
+      "trades": 34,
+      "wr": "70.6%",
+      "pf": 2.39,
+      "net_r": "+13.14 R",
+      "max_dd": "2.00 R",
+      "sharpe": 9.71
+    },
+    "balanced_capital_efficiency": {
+      "sl_atr": 1.80,
+      "tp_atr": 2.50,
+      "theta_m1": 0.52,
+      "theta_m3": 0.52,
+      "trades": 34,
+      "wr": "61.8%",
+      "pf": 2.15,
+      "net_r": "+14.58 R",
+      "max_dd": "3.00 R",
+      "sharpe": 8.42
+    },
+    "high_conviction_scalp": {
+      "sl_atr": 1.50,
+      "tp_atr": 2.50,
+      "theta_m1": 0.52,
+      "theta_m3": 0.52,
+      "trades": 34,
+      "wr": "58.8%",
+      "pf": 2.25,
+      "net_r": "+17.23 R",
+      "max_dd": "3.00 R",
+      "sharpe": 8.78
+    },
+    "raw_unfiltered_combo2": {
+      "sl_atr": 1.80,
+      "tp_atr": 2.50,
+      "theta_m1": 0.00,
+      "theta_m3": 0.00,
+      "trades": 148,
+      "wr": "48.6%",
+      "pf": 1.28,
+      "net_r": "+20.54 R",
+      "max_dd": "7.20 R",
+      "sharpe": 2.69
+    }
+  }
+}

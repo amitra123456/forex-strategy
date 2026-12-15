@@ -1,0 +1,30 @@
+530:                     p_meta = predict_meta_probability(bars, symbol, latest_prob, regime)
+531:                     print(f"[{now_t}] [{symbol}] Meta-Model Score: {p_meta:.3f} (Required: >={meta_thresh:.2f})")
+532:                     if p_meta < meta_thresh:
+533:                         signal = None  # Filtered by Secondary Meta-Model
+534:                         vetoed_badge = "🛡️ META VETO"
+535:                         vetoed_reason = f"Meta {p_meta:.2f} < {meta_thresh:.2f}"
+536:                         badge_type = "warn"
+537: 
+538:                 # Model 3 Cross-Asset & Triangular Confluence Gate
+539:                 use_model3 = db_params.get("use_model3", False)
+540:                 m3_thresh = float(db_params.get("model3_threshold", 0.50))
+541:                 p_m3 = None
+542:                 if signal is not None and use_model3:
+543:                     try:
+544:                         from analysis.simulation_engine import compute_model3_probabilities
+545:                         trade_dir = 1 if signal == mt5.ORDER_TYPE_BUY else -1
+546:                         m3_probs = compute_model3_probabilities(bars, symbol=symbol, direction=trade_dir, timeframe=tf_str)
+547:                         p_m3 = float(m3_probs[-1]) if len(m3_probs) > 0 else 0.50
+548:                         print(f"[{now_t}] [{symbol}] Model 3 Cross-Asset Score: {p_m3:.3f} (Required: >={m3_thresh:.2f})")
+549:                         if p_m3 < m3_thresh:
+550:                             print(f"[{now_t}] [{symbol}] [MODEL 3 VETO] Order cancelled due to cross-asset / DXY contradiction.")
+551:                             signal = None
+552:                             vetoed_badge = "🛡️ M3 VETO"
+553:                             vetoed_reason = f"M3 {p_m3:.0%} < {m3_thresh:.0%}"
+554:                             badge_type = "warn"
+555:                     except Exception as e:
+556:                         print(f"[{now_t}] [{symbol}] Model 3 check error: {e}")
+557: 
+558:                 # Pre-Signal Slope Gate (M1 Conviction Velocity at T-5m / T-10m)
+559:                 l_slope_cfg = str(db_params.get("long_slope_filter", "Off"))

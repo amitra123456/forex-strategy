@@ -1,0 +1,69 @@
+{
+  "EURUSD": {
+    "SYSTEM_TYPE": "5TIER_HYBRID_CALIBRATED_PORTFOLIO",
+    "STATUS": "RESEARCH_STAGED",
+    "DEPLOYMENT_TARGET": "READY_FOR_PRODUCTION_WHEN_DIRECTED",
+    "NOTE": "Saved in research per explicit user instruction. Breakeven protection permanently disabled.",
+    "MODEL_BUNDLE": "research/models/EURUSD_MTF_5TIER_12Y_models.joblib",
+    "TIMEFRAME_HIERARCHY": ["W1", "D1", "H4", "H1", "M15"],
+    "M15_SNIPER": {
+      "STRATEGY": "5TIER_HYBRID_CALIBRATED_ELITE_4",
+      "ENABLED": true,
+      "MAGIC": 777350,
+      "TARGET_MODE": "DYNAMIC_ATR",
+      "SL_ATR_MULT": 1.5,
+      "TP_ATR_MULT": 4.5,
+      "RISK_REWARD_RATIO": "1:3.0",
+      "MAX_HOLD_BARS": 32,
+      "MAX_HOLD_HOURS": 8.0,
+      "POST_EXIT_COOLDOWN_BARS": 1,
+      "RISK_PCT": 1.0,
+      "ACTIVE_TRANSITIONS": [
+        "BULL_BULL_BULL_BULL",
+        "BEAR_BEAR_BEAR_BEAR",
+        "BULL_BULL_BULL_BEAR",
+        "BEAR_BEAR_BEAR_BULL"
+      ],
+      "VETOED_TRANSITIONS": [
+        "BULL_BEAR_BEAR_BEAR",
+        "BEAR_BULL_BULL_BULL"
+      ],
+      "M1_DIRECTIONAL_CONFIRMATION": {
+        "ENABLED": true,
+        "LONG_MIN_P_M1": 0.50,
+        "SHORT_MAX_P_M1": 0.50
+      },
+      "D1_200_EMA_WALL_SHIELD": {
+        "ENABLED": true,
+        "BUFFER_ATR": 1.0,
+        "DESCRIPTION": "Vetos BUY if price is within 1.0 ATR below D1 200 EMA resistance. Vetos SELL if price is within 1.0 ATR above D1 200 EMA support.",
+        "OPTIMAL_RANGE": "0.50x to 1.00x ATR",
+        "HISTORICAL_LOSS_RATE_BLOCKED": "63.9% loss rate (36.1% WR, 335 trades pruned)",
+        "DRAWDOWN_REDUCTION": "-1.00% reduction (-9.04% -> -8.04%)"
+      },
+      "SESSION_TIMING": {
+        "ENABLED": true,
+        "START_HOUR_UTC": 9,
+        "END_HOUR_UTC": 16,
+        "END_MINUTE_UTC": 30,
+        "AVOID_0700_LONDON_PRE_OPEN": true,
+        "REASON": "07:00 UTC London Pre-Open suffered 62.8% loss rate. Core London 09:00-16:30 produces >48-52% win rate."
+      },
+      "BREAKEVEN_PROTECTION": "PERMANENTLY_DISABLED_BY_DESIGN",
+      "GLOBAL_SESSION_RULES": {
+        "SUNDAY_REOPEN_BLACKOUT": "No entries before Monday 00:00:00 UTC",
+        "FRIDAY_AUTO_LIQUIDATION": "Mandatory liquidation at 15:45 America/New_York (3:45 PM NY)"
+      }
+    },
+    "HISTORICAL_PERFORMANCE_12Y": {
+      "TOTAL_TRADES": 2559,
+      "WIN_RATE": "40.99%",
+      "PROFIT_FACTOR": 1.45,
+      "NET_ALPHA_R": "+642.3 R",
+      "NET_DOLLAR_10K": "+$64,229.34",
+      "MAX_DRAWDOWN": "-8.04%",
+      "BLIND_OOS_R_2022_2026": "+181.0 R",
+      "BLIND_OOS_PROFIT_FACTOR": 1.35
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "symbol": "EURUSD",
+  "model_system": "SM1 Swing Alpha + SM3 Swing Expansion Gate",
+  "status": "APPROVED_RESEARCH_BASELINE",
+  "evaluated_at": "2026-10-04T19:23:16.494767+00:00",
+  "pruning_summary": {
+    "sm1_original_features": 9,
+    "sm1_pruned_features": 8,
+    "sm1_eliminated": [
+      "hour_of_week_sin",
+      "hour_of_week_cos",
+      "sweep_high_reject",
+      "sweep_low_reject",
+      "mtf_momentum_1h",
+      "body_ratio",
+      "upper_wick_ratio"
+    ],
+    "sm3_original_features": 1,
+    "sm3_pruned_features": 5,
+    "sm3_eliminated": [
+      "policy_path_gap (dead)",
+      "surprise_gap (dead)",
+      "is_compressed (dead)",
+      "mins_to_ny_cut",
+      "mins_to_london_fix",
+      "bb_width",
+      "bb_width_z",
+      "volatility_ratio",
+      "us_de_2y_spread_chg20"
+    ]
+  },
+  "generalization_metrics": {
+    "sm1": {
+      "in_sample_auc": 0.8596,
+      "out_of_sample_auc": 0.8118,
+      "generalization_gap": "5.56%"
+    },
+    "sm3": {
+      "in_sample_auc": 0.5845,
+      "out_of_sample_auc": 0.5232,
+      "generalization_gap": "10.48%"
+    }
+  },
+  "oos_performance": {
+    "trades": 2,
+    "win_rate": "50.0%",
+    "profit_factor": 1.42,
+    "net_return_r": "+0.42R",
+    "net_return_pips": "+2.4 pips",
+    "max_drawdown_r": "0.00R",
+    "annualized_sharpe": 2.74
+  }
+}

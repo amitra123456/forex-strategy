@@ -1,0 +1,93 @@
+{
+  "symbol": "EURUSD",
+  "timeframe": "H1",
+  "eval_bars": 500,
+  "eval_start": "2026-08-27 20:00:00+00:00",
+  "eval_end": "2026-09-25 15:00:00+00:00",
+  "directional_accuracy": {
+    "1h": 52.0,
+    "4h": 54.0,
+    "8h": 50.2
+  },
+  "correlations": {
+    "1h_r": 0.0253,
+    "4h_r": 0.064,
+    "8h_r": 0.0156
+  },
+  "mae_pips": {
+    "tfm_1h": 6.24,
+    "naive_1h": 4.33,
+    "tfm_4h": 10.49,
+    "naive_4h": 8.64,
+    "tfm_8h": 15.05,
+    "naive_8h": 12.4
+  },
+  "conviction_analysis": [
+    {
+      "threshold_pips": 0.0,
+      "count_4h": 500,
+      "pct_bars_4h": 100.0,
+      "win_rate_4h": 54.0,
+      "count_8h": 500,
+      "pct_bars_8h": 100.0,
+      "win_rate_8h": 50.2
+    },
+    {
+      "threshold_pips": 0.5,
+      "count_4h": 470,
+      "pct_bars_4h": 94.0,
+      "win_rate_4h": 54.04,
+      "count_8h": 473,
+      "pct_bars_8h": 94.6,
+      "win_rate_8h": 49.68
+    },
+    {
+      "threshold_pips": 1.0,
+      "count_4h": 430,
+      "pct_bars_4h": 86.0,
+      "win_rate_4h": 53.95,
+      "count_8h": 451,
+      "pct_bars_8h": 90.2,
+      "win_rate_8h": 49.22
+    },
+    {
+      "threshold_pips": 1.5,
+      "count_4h": 407,
+      "pct_bars_4h": 81.4,
+      "win_rate_4h": 54.05,
+      "count_8h": 430,
+      "pct_bars_8h": 86.0,
+      "win_rate_8h": 49.07
+    },
+    {
+      "threshold_pips": 2.0,
+      "count_4h": 380,
+      "pct_bars_4h": 76.0,
+      "win_rate_4h": 53.16,
+      "count_8h": 399,
+      "pct_bars_8h": 79.8,
+      "win_rate_8h": 47.37
+    },
+    {
+      "threshold_pips": 3.0,
+      "count_4h": 336,
+      "pct_bars_4h": 67.2,
+      "win_rate_4h": 54.17,
+      "count_8h": 355,
+      "pct_bars_8h": 71.0,
+      "win_rate_8h": 48.17
+    }
+  ],
+  "quantile_coverage": {
+    "coverage_4h_pct": 72.8,
+    "coverage_8h_pct": 69.8,
+    "avg_width_4h_pips": 27.86,
+    "avg_width_8h_pips": 38.03
+  },
+  "trading_simulation_4h": {
+    "trades": 121,
+    "win_rate_pct": 50.41,
+    "profit_factor": 1.37,
+    "net_pips": 174.5
+  }
+}

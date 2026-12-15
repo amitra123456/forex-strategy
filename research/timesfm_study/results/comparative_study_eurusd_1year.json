@@ -1,0 +1,195 @@
+{
+  "symbol": "EURUSD",
+  "date_range": "1 Year",
+  "system_a_3model": {
+    "trades": 329,
+    "win_rate_pct": 84.2,
+    "profit_factor": 10.43,
+    "total_pips": 5600.7,
+    "max_drawdown_pips": 0
+  },
+  "system_b_standalone_tfm": {
+    "trades": 703,
+    "win_rate_pct": 51.35,
+    "profit_factor": 1.02,
+    "total_pips": 126.2,
+    "max_dd_pips": 615.2
+  },
+  "system_c_4tier_hybrid": {
+    "trades": 216,
+    "win_rate_pct": 88.89,
+    "profit_factor": 12.15,
+    "total_pips": 4171.6,
+    "max_dd_pips": 35.6
+  },
+  "monthly_comparison": {
+    "2025-10": {
+      "system_a": {
+        "trades": 26,
+        "win_rate": 76.9,
+        "pf": 6.7,
+        "pips": 404.1
+      },
+      "system_c": {
+        "trades": 19,
+        "win_rate": 89.5,
+        "pf": 8.25,
+        "pips": 338.0
+      }
+    },
+    "2025-11": {
+      "system_a": {
+        "trades": 24,
+        "win_rate": 79.2,
+        "pf": 5.29,
+        "pips": 327.6
+      },
+      "system_c": {
+        "trades": 15,
+        "win_rate": 93.3,
+        "pf": 18.45,
+        "pips": 263.5
+      }
+    },
+    "2025-12": {
+      "system_a": {
+        "trades": 25,
+        "win_rate": 80.0,
+        "pf": 10.25,
+        "pips": 362.5
+      },
+      "system_c": {
+        "trades": 11,
+        "win_rate": 100.0,
+        "pf": 25.0,
+        "pips": 207.4
+      }
+    },
+    "2026-01": {
+      "system_a": {
+        "trades": 33,
+        "win_rate": 75.8,
+        "pf": 7.63,
+        "pips": 586.5
+      },
+      "system_c": {
+        "trades": 24,
+        "win_rate": 75.0,
+        "pf": 5.53,
+        "pips": 431.9
+      }
+    },
+    "2026-02": {
+      "system_a": {
+        "trades": 23,
+        "win_rate": 91.3,
+        "pf": 56.73,
+        "pips": 490.4
+      },
+      "system_c": {
+        "trades": 18,
+        "win_rate": 94.4,
+        "pf": 17.16,
+        "pips": 371.7
+      }
+    },
+    "2026-03": {
+      "system_a": {
+        "trades": 39,
+        "win_rate": 94.9,
+        "pf": 48.7,
+        "pips": 1192.5
+      },
+      "system_c": {
+        "trades": 29,
+        "win_rate": 93.1,
+        "pf": 34.62,
+        "pips": 874.1
+      }
+    },
+    "2026-04": {
+      "system_a": {
+        "trades": 22,
+        "win_rate": 95.5,
+        "pf": 71.15,
+        "pips": 420.9
+      },
+      "system_c": {
+        "trades": 16,
+        "win_rate": 93.8,
+        "pf": 50.52,
+        "pips": 341.7
+      }
+    },
+    "2026-05": {
+      "system_a": {
+        "trades": 26,
+        "win_rate": 84.6,
+        "pf": 6.72,
+        "pips": 341.6
+      },
+      "system_c": {
+        "trades": 12,
+        "win_rate": 91.7,
+        "pf": 7.37,
+        "pips": 181.0
+      }
+    },
+    "2026-06": {
+      "system_a": {
+        "trades": 31,
+        "win_rate": 74.2,
+        "pf": 4.2,
+        "pips": 387.1
+      },
+      "system_c": {
+        "trades": 22,
+        "win_rate": 81.8,
+        "pf": 8.17,
+        "pips": 430.2
+      }
+    },
+    "2026-07": {
+      "system_a": {
+        "trades": 32,
+        "win_rate": 81.2,
+        "pf": 9.11,
+        "pips": 530.3
+      },
+      "system_c": {
+        "trades": 20,
+        "win_rate": 80.0,
+        "pf": 6.82,
+        "pips": 295.3
+      }
+    },
+    "2026-08": {
+      "system_a": {
+        "trades": 26,
+        "win_rate": 84.6,
+        "pf": 9.77,
+        "pips": 269.1
+      },
+      "system_c": {
+        "trades": 18,
+        "win_rate": 88.9,
+        "pf": 12.08,
+        "pips": 244.9
+      }
+    },
+    "2026-09": {
+      "system_a": {
+        "trades": 22,
+        "win_rate": 95.5,
+        "pf": 126.26,
+        "pips": 288.1
+      },
+      "system_c": {
+        "trades": 12,
+        "win_rate": 100.0,
+        "pf": 25.0,
+        "pips": 191.9
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "system_name": "GBPUSD_M1_SUPERCHARGED_SYMMETRIC_ELITE_4",
+  "symbol": "GBPUSD",
+  "timeframe_base": "M15",
+  "mtf_tiers": {
+    "tier_1_macro": "W1 (Features embedded into D1 model: w1_rsi14, dist_w1_ema50_atr, dist_w1_ema200_atr, w1_ema_spread_20_50, w1_macd_hist, w1_ret_4w)",
+    "tier_2_daily": "D1 (XGBoost Classifier clf_d1)",
+    "tier_3_intermediate": "H4 (CatBoost Classifier clf_h4)",
+    "tier_4_trend": "H1 (CatBoost Classifier clf_h1)",
+    "tier_5_micro": "M15 (CatBoost Classifier clf_m15)"
+  },
+  "microstructure_gate": {
+    "engine": "Model 1 (M1 Momentum & Tick Volume Microstructure)",
+    "filter_mode": "p_m1 directional agreement",
+    "buy_rule": "p_m1 >= 0.50 (optional high-precision sniper: >= 0.52)",
+    "sell_rule": "p_m1 <= 0.50 (optional high-precision sniper: <= 0.48)",
+    "eliminated_losers_pct": "50.2% of baseline losses pruned",
+    "win_rate_lift": "+13.7% (52.3% -> 66.0%)"
+  },
+  "active_setups": {
+    "BULL_BULL_BULL": {
+      "state_transition": "BULL_BULL_BULL_BEAR -> BULL_BULL_BULL_BULL",
+      "direction": "BUY",
+      "description": "Full Bullish Macro & Trend Continuation",
+      "trades_4yr": 206,
+      "win_rate": "70.9%",
+      "profit_factor": 4.76,
+      "net_alpha_r": "+199.6 R"
+    },
+    "BEAR_BEAR_BEAR": {
+      "state_transition": "BEAR_BEAR_BEAR_BULL -> BEAR_BEAR_BEAR_BEAR",
+      "direction": "SELL",
+      "description": "Full Bearish Macro & Trend Continuation",
+      "trades_4yr": 167,
+      "win_rate": "68.9%",
+      "profit_factor": 4.99,
+      "net_alpha_r": "+181.5 R"
+    },
+    "BULL_BULL_BEAR": {
+      "state_transition": "BULL_BULL_BEAR_BEAR -> BULL_BULL_BEAR_BULL",
+      "direction": "BUY",
+      "description": "Bullish D1/H4 Pullback Dip-Buy on H1/M15 Turn",
+      "trades_4yr": 104,
+      "win_rate": "56.7%",
+      "profit_factor": 2.59,
+      "net_alpha_r": "+64.3 R"
+    },
+    "BEAR_BEAR_BULL": {
+      "state_transition": "BEAR_BEAR_BULL_BULL -> BEAR_BEAR_BULL_BEAR",
+      "direction": "SELL",
+      "description": "Bearish D1/H4 Rally Fade on H1/M15 Turn",
+      "trades_4yr": 123,
+      "win_rate": "61.8%",
+      "profit_factor": 3.56,
+      "net_alpha_r": "+104.3 R"
+    }
+  },
+  "execution_rules": {
+    "sl_multiplier_atr": 2.5,
+    "tp_multiplier_atr": 7.5,
+    "risk_reward_ratio": "1:3.0",
+    "max_hold_bars": 80,
+    "max_hold_hours": 20.0,
+    "breakeven_protection": false,
+    "trading_hours_utc": "07:00 to 17:00 (Skip 08:00 London Fix)",
+    "sunday_reopen_blackout": "Sunday < 00:00 UTC Monday blocked",
+    "friday_auto_liquidation": "15:45 America/New_York (19:45/20:45 UTC)"
+  },
+  "benchmark_performance_4yr": {
+    "period": "2022-09-22 to 2026-10-01 (100,000 M15 bars)",
+    "total_trades": 600,
+    "win_rate": "66.00%",
+    "profit_factor": 4.06,
+    "net_alpha_r": "+549.7 R",
+    "net_pips": "+13,803.2 pips",
+    "net_dollar_10k": "+$54,968.35 (+549.7%)",
+    "max_drawdown_pct": "-2.91%",
+    "max_drawdown_dollar": "-$500.00",
+    "calmar_ratio": 47.29,
+    "yearly_win_rates": {
+      "2022": "62.5% (PF 3.05, +21.0 R)",
+      "2023": "65.5% (PF 4.21, +160.2 R)",
+      "2024": "65.2% (PF 3.64, +111.1 R)",
+      "2025": "65.4% (PF 3.85, +138.0 R)",
+      "2026": "69.6% (PF 5.15, +119.3 R)"
+    }
+  }
+}

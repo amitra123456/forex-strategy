@@ -1,0 +1,34 @@
+{
+  "symbol": "GBPJPY",
+  "architecture": "M1 + Unified M3 (High-Trend Anti-Overfit)",
+  "timestamp_utc": "2026-09-26T15:58:01.736181+00:00",
+  "champion_genes": {
+    "sl_atr_mult": 4.12,
+    "tp_atr_mult": 6.03,
+    "max_hold_bars": 26,
+    "long_thresh": 0.557,
+    "short_thresh": 0.452,
+    "unified_threshold": 0.513,
+    "breakeven_trigger_pips": 17.6,
+    "enable_breakeven": false
+  },
+  "in_sample": {
+    "trades": 56,
+    "win_rate_pct": 100.0,
+    "profit_factor": 25.0,
+    "total_pips": 7506.2,
+    "max_dd_pips": 0.0,
+    "max_dd_pct": 0.0,
+    "fitness": 21659.545
+  },
+  "out_of_sample": {
+    "trades": 14,
+    "win_rate_pct": 100.0,
+    "profit_factor": 25.0,
+    "total_pips": 670.3,
+    "max_dd_pips": 0.0,
+    "max_dd_pct": 0.0,
+    "fitness": 2265.332
+  },
+  "wr_retention_pct": 100.0
+}

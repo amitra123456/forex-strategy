@@ -1,0 +1,110 @@
+{
+  "symbol": "EURUSD",
+  "model_type": "Model 3 (M3 Attainability & Confluence Gate on M15)",
+  "status": "APPROVED_RESEARCH_CANDIDATE",
+  "governance_mode": "RESEARCH_STAGING_ONLY",
+  "created_at": "2026-10-04T13:38:30Z",
+  "historical_scope": "100,000 M15 Candles (Sep 2022 - Oct 2026, 4 Full Years)",
+  "architecture": "pure_orthogonal_attainability_gate",
+  "total_features": 8,
+  "feature_list": [
+    "asian_range_vs_atr",
+    "directional_stretch_ema50",
+    "directional_stretch_ema200",
+    "headroom_asian",
+    "vol_ratio",
+    "sentiment_tailwind",
+    "eur_vs_usd_flow_3_tail",
+    "headroom_pdh_pdl"
+  ],
+  "feature_metadata": {
+    "asian_range_vs_atr": {
+      "category": "Volatility Regime / Compression",
+      "formula": "(asian_high - asian_low) * 10000 / atr14",
+      "causal_shift": 1,
+      "shap_rank": 1,
+      "mean_abs_shap": 0.1313,
+      "description": "Measures whether the market is trapped in tight Asian compression or wide exhaustion."
+    },
+    "directional_stretch_ema50": {
+      "category": "Anti-Chase Metric",
+      "formula": "((close - ema50) / (atr14 / 10000)) * trade_direction",
+      "causal_shift": 1,
+      "shap_rank": 2,
+      "mean_abs_shap": 0.1100,
+      "description": "Dynamic intermediate pullback extension conditioned on trade direction."
+    },
+    "directional_stretch_ema200": {
+      "category": "Structural Extension Anchor",
+      "formula": "((close - ema200) / (atr14 / 10000)) * trade_direction",
+      "causal_shift": 1,
+      "shap_rank": 3,
+      "mean_abs_shap": 0.0862,
+      "description": "Multi-day macro extension from structural baseline."
+    },
+    "headroom_asian": {
+      "category": "Liquidity Obstacle Clearance",
+      "formula": "where(direction == 1, (close - asian_high)*10000/atr14, (close - asian_low)*10000/atr14)",
+      "causal_shift": 1,
+      "shap_rank": 4,
+      "mean_abs_shap": 0.0742,
+      "description": "Pips remaining to Asian range ceiling/floor before TP can be reached."
+    },
+    "vol_ratio": {
+      "category": "Institutional Participation",
+      "formula": "volume / volume.rolling(20).mean()",
+      "causal_shift": 1,
+      "shap_rank": 5,
+      "mean_abs_shap": 0.0543,
+      "description": "Confirmation of volume expansion."
+    },
+    "sentiment_tailwind": {
+      "category": "Cross-Asset Risk Alignment",
+      "formula": "(spy_zscore - vix_zscore) * trade_direction",
+      "causal_shift": 1,
+      "shap_rank": 6,
+      "mean_abs_shap": 0.0479,
+      "description": "Global risk appetite aligned with trade direction."
+    },
+    "eur_vs_usd_flow_3_tail": {
+      "category": "Triangular Currency Flow",
+      "formula": "(eur_basket_3 - usd_basket_3) * trade_direction",
+      "causal_shift": 1,
+      "shap_rank": 7,
+      "mean_abs_shap": 0.0476,
+      "description": "Flow momentum across EUR and USD currency baskets."
+    },
+    "headroom_pdh_pdl": {
+      "category": "Daily Structural Obstacle",
+      "formula": "where(direction == 1, (close - pdh)*10000/atr14, (close - pdl)*10000/atr14)",
+      "causal_shift": 1,
+      "shap_rank": 8,
+      "mean_abs_shap": 0.0420,
+      "description": "Headroom before hitting Previous Day High or Low resistance/support."
+    }
+  },
+  "hardened_hyperparameters": {
+    "objective": "binary",
+    "boosting_type": "gbdt",
+    "learning_rate": 0.025,
+    "n_estimators": 150,
+    "max_depth": 3,
+    "num_leaves": 8,
+    "min_child_samples": 120,
+    "subsample": 0.80,
+    "colsample_bytree": 0.60,
+    "reg_alpha": 1.0,
+    "reg_lambda": 2.0,
+    "random_state": 42,
+    "verbose": -1
+  },
+  "verified_benchmark_metrics": {
+    "in_sample_auc": 0.6655,
+    "out_of_sample_auc": 0.6310,
+    "auc_generalization_gap": "5.18%",
+    "standard_reg_oos_auc": 0.6348,
+    "out_of_sample_net_r": 6766.60,
+    "out_of_sample_win_rate": 67.51,
+    "out_of_sample_profit_factor": 2.35
+  }
+}

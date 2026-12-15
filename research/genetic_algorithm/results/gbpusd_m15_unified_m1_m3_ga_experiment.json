@@ -1,0 +1,51 @@
+{
+  "symbol": "GBPUSD",
+  "architecture": "M1 + Unified M3",
+  "champion_genes": {
+    "sl_atr_mult": 3.87,
+    "tp_atr_mult": 7.0,
+    "max_hold_bars": 32,
+    "long_thresh": 0.588,
+    "short_thresh": 0.366,
+    "unified_threshold": 0.538,
+    "breakeven_trigger_pips": 12.4,
+    "enable_breakeven": false
+  },
+  "in_sample": {
+    "trades": 96,
+    "win_rate_pct": 94.79,
+    "profit_factor": 51.35,
+    "total_pips": 6063.6,
+    "max_dd_pips": 38.2,
+    "max_dd_pct": 7.64,
+    "fitness": 40533.078
+  },
+  "out_of_sample": {
+    "trades": 30,
+    "win_rate_pct": 76.67,
+    "profit_factor": 5.14,
+    "total_pips": 646.3,
+    "max_dd_pips": 55.2,
+    "max_dd_pct": 11.05,
+    "fitness": 1026.913
+  },
+  "one_year_verification": {
+    "net_return_pct": 1.54,
+    "total_pips": 767.5,
+    "sharpe": 16.07,
+    "max_dd_pct": -0.04,
+    "win_rate_pct": 83.3,
+    "profit_factor": 8.02,
+    "trades": 30,
+    "final_equity": 101535.0,
+    "total_traded_dollar": 800072.4,
+    "avg_trade_notional": 26669.08,
+    "win_count": 25,
+    "loss_count": 5,
+    "avg_win_dollar": 70.15,
+    "avg_loss_dollar": 43.76,
+    "win_loss_payoff": 1.6,
+    "total_slippage_cost": 48.0,
+    "spread_pips": 0.8
+  }
+}

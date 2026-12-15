@@ -1,0 +1,44 @@
+842: sidebar_lot = st.slider("Lot Size per Trade", 0.01, 2.0, 0.20, step=0.01)
+844: sidebar_risk_pct = st.slider("Risk per Trade (%)", 0.25, 5.0, 1.0, step=0.25)
+848: sidebar_slippage = st.slider(
+968: f"{pref}_sl_atr_slider", f"{pref}_sl_buffer_slider", f"{pref}_tp_atr_slider", f"{pref}_hold_slider",
+969: f"{pref}_sl_slider", f"{pref}_tp_slider",
+970: f"{pref}_buy_thresh_slider", f"{pref}_sell_thresh_slider",
+971: f"{pref}_meta_thresh_slider", f"{pref}_m3_thresh_slider",
+973: f"{pref}_m3_chk", f"{pref}_be_chk", f"{pref}_be_trigger_atr_slider", f"{pref}_be_offset_slider",
+975: f"{pref}_spread_armor_chk", f"{pref}_max_spread_slider",
+1035: m1_up = c1.slider("M1 Long Probability Required", 0.10, 0.90, 0.40, 0.01)
+1036: m1_dn = c2.slider("M1 Short Probability Required", 0.10, 0.90, 0.40, 0.01)
+1037: m3_gate = c3.slider("M3 Gate (Success) Required", 0.10, 0.90, 0.35, 0.01)
+1038: cost_limit = c4.slider("Max Cost Limit (Spread/Target)", 0.05, 0.50, 0.20, 0.01)
+1297: st.session_state.pop(f"res_{p_pref}_buy_slider", None)
+1298: st.session_state.pop(f"res_{p_pref}_sell_slider", None)
+1299: st.session_state.pop(f"res_{p_pref}_m3_slider", None)
+1360: res_buy_thresh = st.slider(
+1363: key=f"res_{p_pref}_buy_slider",
+1371: res_sell_thresh = st.slider(
+1374: key=f"res_{p_pref}_sell_slider",
+1419: st.session_state.pop(f"res_{p_pref}_buy_slider", None)
+1420: st.session_state.pop(f"res_{p_pref}_sell_slider", None)
+1422: st.session_state.pop(f"res_{p_pref}_m3_slider", None)
+1424: st.session_state.pop(f"res_{p_pref}_tp_atr_slider", None)
+1425: st.session_state.pop(f"res_{p_pref}_sl_atr_slider", None)
+1426: st.session_state.pop(f"res_{p_pref}_sl_buf_slider", None)
+1427: st.session_state.pop(f"res_{p_pref}_hold_slider", None)
+1475: st.session_state.pop(f"res_{p_pref}_lot_slider", None)
+1476: st.session_state.pop(f"res_{p_pref}_buy_slider", None)
+1477: st.session_state.pop(f"res_{p_pref}_sell_slider", None)
+1479: st.session_state.pop(f"res_{p_pref}_tp_atr_slider", None)
+1480: st.session_state.pop(f"res_{p_pref}_sl_atr_slider", None)
+1481: st.session_state.pop(f"res_{p_pref}_hold_slider", None)
+1615: res_m3_thresh = st.slider(
+1619: key=f"res_{p_pref}_m3_slider",
+1675: res_max_spread = st.slider("🛡️ Max Spread (Pips)", 0.5, 8.0, float(st.session_state.get(f"res_{p_pref}_max_spread", 1.5)), step=0.1, disabled=not res_spread_armor, key=f"res_{p_pref}_max_spread_slider")
+1684: res_slippage = st.slider("Spread + Slippage (Pips)", 0.0, 4.0, float(st.session_state.get(f"res_{p_pref}_slippage", 1.0)), step=0.1, key=f"res_{p_pref}_slippage_slider")
+1728: res_sl_atr = st.slider("Stop-Loss (x ATR)", 1.0, 10.0, float(st.session_state.get(f"res_{p_pref}_sl_atr", 1.5 if is_system_e else 1.8)), step=0.1, key=f"res_{p_pref}_sl_atr_slider")
+1731: res_sl_buf = st.slider("SL Buffer (+ pips)", 0.0, 5.0, float(st.session_state.get(f"res_{p_pref}_sl_buffer", 0.0)), step=0.1, key=f"res_{p_pref}_sl_buf_slider")
+1735: res_tp_atr = st.slider("Take-Profit (x ATR)", 1.0, 10.0, float(st.session_state.get(f"res_{p_pref}_tp_atr", 2.5 if is_system_e else (2.6 if active_pair == "EURUSD" else 3.0))), step=0.1, key=f"res_{p_pref}_tp_atr_slider")
+1737: res_tp_cap = st.slider("Max TP Cap (Pips, 0=Off)", 0.0, 50.0, float(st.session_state.get(f"res_{p_pref}_tp_cap", 24.0 if active_pair == "EURUSD" else 0.0)), step=1.0, key=f"res_{p_pref}_tp_cap_slider", help="Hard upper ceiling on dynamic ATR take-profit targets to prevent targets from extending beyond intraday reversal thresholds on high-volatility days.")
+1742: res_hold = st.slider("Max Holding (Bars)", 2, 36, int(st.session_state.get(f"res_{p_pref}_hold", 16 if is_system_e else 12)), step=1, key=f"res_{p_pref}_hold_slider")
+1759: res_lot = st.slider("Lot Size per Position", 0.01, 5.0, float(st.session_state.get(f"res_{p_pref}_lot", default_lot)), step=0.01, key=f"res_{p_pref}_lot_slider")
+1765: res_risk_pct = st.slider("Risk per Trade (% Capital)", 0.25, 5.0, float(st.session_state.get(f"res_{p_pref}_risk_pct", 1.0)), step=0.25, key=f"res_{p_pref}_risk_slider")

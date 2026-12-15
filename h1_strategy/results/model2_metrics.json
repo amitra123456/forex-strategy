@@ -1,0 +1,13 @@
+{
+  "mean_auc": 0.6063,
+  "mean_brier": 0.2232,
+  "fold_aucs": [
+    0.4863,
+    0.504,
+    0.6527,
+    0.6906,
+    0.6978
+  ],
+  "training_setups": 47725,
+  "baseline_win_rate_pct": 60.03
+}

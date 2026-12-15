@@ -1,0 +1,86 @@
+[
+  {
+    "system": "Prod: M1_M3_MOMENTUM (Live)",
+    "trades": 615,
+    "win_rate": 62.4,
+    "pf": 2.42,
+    "net_r": 319.12,
+    "net_pips": 2912.5,
+    "max_dd": 9.63,
+    "sharpe": 9.73,
+    "avg_trade_r": 0.519,
+    "avg_bars": 6.4
+  },
+  {
+    "system": "Prod: M15_SNIPER_PULLBACK (Live)",
+    "trades": 205,
+    "win_rate": 65.9,
+    "pf": 3.54,
+    "net_r": 135.62,
+    "net_pips": 3201.7,
+    "max_dd": 5.0,
+    "sharpe": 11.37,
+    "avg_trade_r": 0.662,
+    "avg_bars": 64.7
+  },
+  {
+    "system": "Prod: Combined Live Portfolio",
+    "trades": 820,
+    "win_rate": 63.3,
+    "pf": 2.64,
+    "net_r": 454.74,
+    "net_pips": 6114.2,
+    "max_dd": 8.37,
+    "sharpe": 10.15,
+    "avg_trade_r": 0.555,
+    "avg_bars": 21.0
+  },
+  {
+    "system": "Research S1: MTF Sniper Champion (2.5x/2.5x)",
+    "trades": 32,
+    "win_rate": 65.6,
+    "pf": 1.99,
+    "net_r": 10.04,
+    "net_pips": 104.3,
+    "max_dd": 5.0,
+    "sharpe": 7.68,
+    "avg_trade_r": 0.314,
+    "avg_bars": 11.0
+  },
+  {
+    "system": "Research S2: Dual-Gated Alpha (1.8x/2.5x)",
+    "trades": 2,
+    "win_rate": 50.0,
+    "pf": 1.39,
+    "net_r": 0.39,
+    "net_pips": 1.8,
+    "max_dd": 1.0,
+    "sharpe": 3.65,
+    "avg_trade_r": 0.194,
+    "avg_bars": 7.5
+  },
+  {
+    "system": "Research S3: SM Dual-Engine Champion (2.2x/3.2x)",
+    "trades": 34,
+    "win_rate": 55.9,
+    "pf": 1.89,
+    "net_r": 12.7,
+    "net_pips": 158.8,
+    "max_dd": 3.55,
+    "sharpe": 7.06,
+    "avg_trade_r": 0.374,
+    "avg_bars": 11.4
+  },
+  {
+    "system": "Research: Combined Triad Champion",
+    "trades": 47,
+    "win_rate": 59.6,
+    "pf": 1.71,
+    "net_r": 12.29,
+    "net_pips": 138.8,
+    "max_dd": 5.0,
+    "sharpe": 5.86,
+    "avg_trade_r": 0.261,
+    "avg_bars": 12.2
+  }
+]

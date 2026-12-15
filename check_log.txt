@@ -1,0 +1,15 @@
+[10:21:54] [GBPUSD] Model 3 Cross-Asset Score: 0.625 (Required: >=0.70)
+[10:21:54] [GBPUSD] [MODEL 3 VETO] Order cancelled due to cross-asset / DXY contradiction.
+[10:22:54] GBPUSD  | M15 | Regime: Expansion (High Vol Breakout) | ML Prob: 0.664 | Dyn SL:12.2p (1.0x +1.0p) TP:13.4p (1.2x) | Last: 1.32241
+[10:22:54] [GBPUSD] Model 3 Cross-Asset Score: 0.625 (Required: >=0.70)
+[10:22:54] [GBPUSD] [MODEL 3 VETO] Order cancelled due to cross-asset / DXY contradiction.
+.py", line 170
+    try:
+    ^^^
+SyntaxError: expected 'except' or 'finally' block
+==================================================
+ STARTING XAUUSD DUAL-AI ENGINE (M1 + SM1 + M3)
+==================================================
+Loaded Core Momentum Matrix. Executing with Dynamic JSON config.
+[XAUUSD] | M1 UP:0.326 | SM1 UP:0.394 | M3 GATE:0.347 | BLOCKED (Structural or EMA Limit)
+[XAUUSD] | M1 UP:0.326 | SM1 UP:0.394 | M3 GATE:0.347 | BLOCKED (Structural or EMA Limit)

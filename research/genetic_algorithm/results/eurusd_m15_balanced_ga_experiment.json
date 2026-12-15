@@ -1,0 +1,329 @@
+{
+  "symbol": "EURUSD",
+  "timeframe": "M15",
+  "timestamp_utc": "2026-09-26T14:57:28.781955+00:00",
+  "hyperparameters": {
+    "pop_size": 40,
+    "generations": 25,
+    "oos_ratio": 0.3,
+    "mode": "balanced",
+    "seed": 42
+  },
+  "champion_genes": {
+    "sl_atr_mult": 3.99,
+    "tp_atr_mult": 6.0,
+    "max_hold_bars": 23,
+    "long_thresh": 0.631,
+    "short_thresh": 0.363,
+    "meta_threshold": 0.435,
+    "model3_threshold": 0.476,
+    "breakeven_trigger_pips": 9.2,
+    "enable_breakeven": false
+  },
+  "in_sample_metrics": {
+    "trades": 1262,
+    "win_rate_pct": 81.7,
+    "profit_factor": 8.63,
+    "total_pips": 24903.5,
+    "max_dd_pips": 60.2,
+    "max_dd_pct": 12.04,
+    "fitness": 5726.858
+  },
+  "out_of_sample_metrics": {
+    "trades": 485,
+    "win_rate_pct": 80.21,
+    "profit_factor": 8.53,
+    "total_pips": 8138.7,
+    "max_dd_pips": 53.1,
+    "max_dd_pct": 10.61,
+    "fitness": 1867.235
+  },
+  "convergence_history": [
+    {
+      "generation": 0,
+      "best_fitness": 2695.901,
+      "mean_fitness": 978.918,
+      "best_win_rate": 73.11,
+      "best_profit_factor": 4.38,
+      "best_pips": 27399.4,
+      "best_trades": 2566,
+      "best_max_dd_pct": 23.23,
+      "duration_s": 0.457
+    },
+    {
+      "generation": 1,
+      "best_fitness": 3916.911,
+      "mean_fitness": 1680.509,
+      "best_win_rate": 81.91,
+      "best_profit_factor": 6.85,
+      "best_pips": 22827.4,
+      "best_trades": 1454,
+      "best_max_dd_pct": 23.6,
+      "duration_s": 0.405
+    },
+    {
+      "generation": 2,
+      "best_fitness": 3916.911,
+      "mean_fitness": 1927.252,
+      "best_win_rate": 81.91,
+      "best_profit_factor": 6.85,
+      "best_pips": 22827.4,
+      "best_trades": 1454,
+      "best_max_dd_pct": 23.6,
+      "duration_s": 0.409
+    },
+    {
+      "generation": 3,
+      "best_fitness": 3979.204,
+      "mean_fitness": 2311.935,
+      "best_win_rate": 81.65,
+      "best_profit_factor": 7.65,
+      "best_pips": 19333.9,
+      "best_trades": 1237,
+      "best_max_dd_pct": 17.65,
+      "duration_s": 0.396
+    },
+    {
+      "generation": 4,
+      "best_fitness": 4252.019,
+      "mean_fitness": 2744.85,
+      "best_win_rate": 80.11,
+      "best_profit_factor": 6.83,
+      "best_pips": 25109.3,
+      "best_trades": 1488,
+      "best_max_dd_pct": 22.59,
+      "duration_s": 0.378
+    },
+    {
+      "generation": 5,
+      "best_fitness": 4893.667,
+      "mean_fitness": 3247.732,
+      "best_win_rate": 83.12,
+      "best_profit_factor": 7.54,
+      "best_pips": 22335.0,
+      "best_trades": 1475,
+      "best_max_dd_pct": 12.63,
+      "duration_s": 0.371
+    },
+    {
+      "generation": 6,
+      "best_fitness": 4893.667,
+      "mean_fitness": 3698.063,
+      "best_win_rate": 83.12,
+      "best_profit_factor": 7.54,
+      "best_pips": 22335.0,
+      "best_trades": 1475,
+      "best_max_dd_pct": 12.63,
+      "duration_s": 0.353
+    },
+    {
+      "generation": 7,
+      "best_fitness": 5034.634,
+      "mean_fitness": 3459.132,
+      "best_win_rate": 79.4,
+      "best_profit_factor": 8.13,
+      "best_pips": 22994.2,
+      "best_trades": 1238,
+      "best_max_dd_pct": 13.83,
+      "duration_s": 0.357
+    },
+    {
+      "generation": 8,
+      "best_fitness": 5304.098,
+      "mean_fitness": 3930.434,
+      "best_win_rate": 80.84,
+      "best_profit_factor": 8.07,
+      "best_pips": 24073.8,
+      "best_trades": 1237,
+      "best_max_dd_pct": 14.83,
+      "duration_s": 0.351
+    },
+    {
+      "generation": 9,
+      "best_fitness": 5304.098,
+      "mean_fitness": 3713.411,
+      "best_win_rate": 80.84,
+      "best_profit_factor": 8.07,
+      "best_pips": 24073.8,
+      "best_trades": 1237,
+      "best_max_dd_pct": 14.83,
+      "duration_s": 0.352
+    },
+    {
+      "generation": 10,
+      "best_fitness": 5304.098,
+      "mean_fitness": 4352.731,
+      "best_win_rate": 80.84,
+      "best_profit_factor": 8.07,
+      "best_pips": 24073.8,
+      "best_trades": 1237,
+      "best_max_dd_pct": 14.83,
+      "duration_s": 0.352
+    },
+    {
+      "generation": 11,
+      "best_fitness": 5304.098,
+      "mean_fitness": 3961.82,
+      "best_win_rate": 80.84,
+      "best_profit_factor": 8.07,
+      "best_pips": 24073.8,
+      "best_trades": 1237,
+      "best_max_dd_pct": 14.83,
+      "duration_s": 0.355
+    },
+    {
+      "generation": 12,
+      "best_fitness": 5329.405,
+      "mean_fitness": 4091.551,
+      "best_win_rate": 80.64,
+      "best_profit_factor": 8.18,
+      "best_pips": 24200.0,
+      "best_trades": 1245,
+      "best_max_dd_pct": 14.66,
+      "duration_s": 0.355
+    },
+    {
+      "generation": 13,
+      "best_fitness": 5445.166,
+      "mean_fitness": 4084.687,
+      "best_win_rate": 80.59,
+      "best_profit_factor": 8.06,
+      "best_pips": 24003.1,
+      "best_trades": 1252,
+      "best_max_dd_pct": 12.04,
+      "duration_s": 0.355
+    },
+    {
+      "generation": 14,
+      "best_fitness": 5512.728,
+      "mean_fitness": 4352.903,
+      "best_win_rate": 81.08,
+      "best_profit_factor": 8.51,
+      "best_pips": 24145.4,
+      "best_trades": 1237,
+      "best_max_dd_pct": 12.01,
+      "duration_s": 0.351
+    },
+    {
+      "generation": 15,
+      "best_fitness": 5529.987,
+      "mean_fitness": 4609.582,
+      "best_win_rate": 80.55,
+      "best_profit_factor": 8.12,
+      "best_pips": 24722.8,
+      "best_trades": 1316,
+      "best_max_dd_pct": 13.22,
+      "duration_s": 0.35
+    },
+    {
+      "generation": 16,
+      "best_fitness": 5630.566,
+      "mean_fitness": 4801.53,
+      "best_win_rate": 81.71,
+      "best_profit_factor": 8.78,
+      "best_pips": 24465.7,
+      "best_trades": 1208,
+      "best_max_dd_pct": 11.98,
+      "duration_s": 0.347
+    },
+    {
+      "generation": 17,
+      "best_fitness": 5707.269,
+      "mean_fitness": 4758.461,
+      "best_win_rate": 81.61,
+      "best_profit_factor": 8.64,
+      "best_pips": 24836.7,
+      "best_trades": 1256,
+      "best_max_dd_pct": 12.01,
+      "duration_s": 0.354
+    },
+    {
+      "generation": 18,
+      "best_fitness": 5707.269,
+      "mean_fitness": 4800.173,
+      "best_win_rate": 81.61,
+      "best_profit_factor": 8.64,
+      "best_pips": 24836.7,
+      "best_trades": 1256,
+      "best_max_dd_pct": 12.01,
+      "duration_s": 0.353
+    },
+    {
+      "generation": 19,
+      "best_fitness": 5707.269,
+      "mean_fitness": 4590.227,
+      "best_win_rate": 81.61,
+      "best_profit_factor": 8.64,
+      "best_pips": 24836.7,
+      "best_trades": 1256,
+      "best_max_dd_pct": 12.01,
+      "duration_s": 0.357
+    },
+    {
+      "generation": 20,
+      "best_fitness": 5707.269,
+      "mean_fitness": 4539.749,
+      "best_win_rate": 81.61,
+      "best_profit_factor": 8.64,
+      "best_pips": 24836.7,
+      "best_trades": 1256,
+      "best_max_dd_pct": 12.01,
+      "duration_s": 0.361
+    },
+    {
+      "generation": 21,
+      "best_fitness": 5719.921,
+      "mean_fitness": 4794.918,
+      "best_win_rate": 81.68,
+      "best_profit_factor": 8.65,
+      "best_pips": 24886.0,
+      "best_trades": 1261,
+      "best_max_dd_pct": 12.06,
+      "duration_s": 0.347
+    },
+    {
+      "generation": 22,
+      "best_fitness": 5719.921,
+      "mean_fitness": 4391.859,
+      "best_win_rate": 81.68,
+      "best_profit_factor": 8.65,
+      "best_pips": 24886.0,
+      "best_trades": 1261,
+      "best_max_dd_pct": 12.06,
+      "duration_s": 0.352
+    },
+    {
+      "generation": 23,
+      "best_fitness": 5719.921,
+      "mean_fitness": 5017.887,
+      "best_win_rate": 81.68,
+      "best_profit_factor": 8.65,
+      "best_pips": 24886.0,
+      "best_trades": 1261,
+      "best_max_dd_pct": 12.06,
+      "duration_s": 0.378
+    },
+    {
+      "generation": 24,
+      "best_fitness": 5719.921,
+      "mean_fitness": 4115.848,
+      "best_win_rate": 81.68,
+      "best_profit_factor": 8.65,
+      "best_pips": 24886.0,
+      "best_trades": 1261,
+      "best_max_dd_pct": 12.06,
+      "duration_s": 0.398
+    },
+    {
+      "generation": 25,
+      "best_fitness": 5726.858,
+      "mean_fitness": 4404.303,
+      "best_win_rate": 81.7,
+      "best_profit_factor": 8.63,
+      "best_pips": 24903.5,
+      "best_trades": 1262,
+      "best_max_dd_pct": 12.04,
+      "duration_s": 0.425
+    }
+  ]
+}

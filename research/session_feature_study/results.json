@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-09-28T04:00:49.395066+00:00",
+  "model_A": {
+    "name": "Model A (Status Quo 24h Baseline)",
+    "features_count": 25,
+    "hour_pct": 13.78,
+    "top_features": [
+      "hour (13.8%)",
+      "dxy_ret_1d (9.9%)",
+      "ema_spread (9.1%)",
+      "dist_ema200 (7.6%)",
+      "atr_pct (5.7%)"
+    ],
+    "log_loss": 0.6648,
+    "brier_score": 0.2361,
+    "auc": 0.6369,
+    "high_conv_acc": 63.07,
+    "backtest": {
+      "trades": 594,
+      "win_rate": 63.6,
+      "profit_factor": 2.26,
+      "total_pips": 3138.7,
+      "max_drawdown_pips": 155.1,
+      "sharpe": 11.23
+    }
+  },
+  "model_B": {
+    "name": "Model B (Session Filtered, No Hour)",
+    "features_count": 21,
+    "top_features": [
+      "dxy_ret_1d (12.5%)",
+      "ema_spread (9.7%)",
+      "atr_pct (9.6%)",
+      "us10y_diff_1d (7.7%)",
+      "dist_ema200 (7.3%)"
+    ],
+    "log_loss": 0.6762,
+    "brier_score": 0.2411,
+    "auc": 0.6199,
+    "high_conv_acc": 61.48,
+    "backtest": {
+      "trades": 683,
+      "win_rate": 57.7,
+      "profit_factor": 1.85,
+      "total_pips": 2681.6,
+      "max_drawdown_pips": 133.5,
+      "sharpe": 8.45
+    }
+  },
+  "model_C": {
+    "name": "Model C (Session Filtered + Cyclical & Microstructure)",
+    "features_count": 25,
+    "top_features": [
+      "dxy_ret_1d (11.3%)",
+      "ema_spread (9.5%)",
+      "us10y_diff_1d (7.7%)",
+      "dist_ema200 (6.8%)",
+      "rel_atr_ratio (6.0%)"
+    ],
+    "log_loss": 0.6741,
+    "brier_score": 0.2401,
+    "auc": 0.625,
+    "high_conv_acc": 62.33,
+    "backtest": {
+      "trades": 675,
+      "win_rate": 59.7,
+      "profit_factor": 1.93,
+      "total_pips": 2881.0,
+      "max_drawdown_pips": 189.0,
+      "sharpe": 9.11
+    }
+  }
+}

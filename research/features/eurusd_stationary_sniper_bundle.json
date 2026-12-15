@@ -1,0 +1,89 @@
+{
+  "trained_at": "2026-10-04T18:58:06.578817+00:00",
+  "symbol": "EURUSD",
+  "scope": "100k M15 Candles (Zero-Leakage 500-bar embargo)",
+  "benchmark_summary": [
+    {
+      "timeframe": "D1",
+      "horizon": "5 Days (480 bars)",
+      "features_count": 8,
+      "features": [
+        "brent_ret_5d",
+        "dxy_ret_5d",
+        "spx_ret_5d",
+        "us10y_diff_5d",
+        "us_de_10y_spread",
+        "d1_ema_spread_50_200",
+        "d1_ret_5d",
+        "dist_d1_ema50_atr"
+      ],
+      "is_auc": 0.8339,
+      "oos_auc": 0.4821,
+      "generalization_gap": "42.19%",
+      "legacy_gap": "44.98%",
+      "oos_accuracy": "50.67%"
+    },
+    {
+      "timeframe": "H4",
+      "horizon": "1 Day (96 bars)",
+      "features_count": 8,
+      "features": [
+        "brent_ret_1d",
+        "dxy_ret_1d",
+        "spx_ret_1d",
+        "us10y_diff_1d",
+        "us_de_10y_spread",
+        "h4_ema_spread_20_50",
+        "h4_rsi14",
+        "dist_h4_ema50_atr"
+      ],
+      "is_auc": 0.7349,
+      "oos_auc": 0.5204,
+      "generalization_gap": "29.18%",
+      "legacy_gap": "40.72%",
+      "oos_accuracy": "51.29%"
+    },
+    {
+      "timeframe": "H1",
+      "horizon": "6 Hours (24 bars)",
+      "features_count": 8,
+      "features": [
+        "spx_ret_1d",
+        "dxy_ret_1d",
+        "h1_rsi14",
+        "dist_h1_ema50_atr",
+        "h1_ema_spread_20_50",
+        "dist_ema200_atr",
+        "h4_rsi14",
+        "h1_macd_hist"
+      ],
+      "is_auc": 0.6208,
+      "oos_auc": 0.533,
+      "generalization_gap": "14.14%",
+      "legacy_gap": "34.76%",
+      "oos_accuracy": "50.60%"
+    },
+    {
+      "timeframe": "M15",
+      "horizon": "2 Hours (8 bars)",
+      "features_count": 10,
+      "features": [
+        "spx_ret_1d",
+        "brent_ret_1d",
+        "dist_ema200_atr",
+        "h1_rsi14",
+        "ema_spread_20_50",
+        "dist_h1_ema50_atr",
+        "ret_3",
+        "atr_ratio",
+        "dxy_diff_1d",
+        "rsi_14"
+      ],
+      "is_auc": 0.6114,
+      "oos_auc": 0.5302,
+      "generalization_gap": "13.28%",
+      "legacy_gap": "24.98%",
+      "oos_accuracy": "52.07%"
+    }
+  ]
+}

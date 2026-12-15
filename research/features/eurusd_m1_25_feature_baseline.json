@@ -1,0 +1,214 @@
+{
+  "symbol": "EURUSD",
+  "model_type": "Model 1 (M1 Directional LightGBM Alpha)",
+  "status": "APPROVED_RESEARCH_BASELINE",
+  "governance_mode": "RESEARCH_STAGING_ONLY",
+  "created_at": "2026-10-04T13:33:00Z",
+  "historical_scope": "100,000 M15 Candles (Sep 2022 - Oct 2026, 4 Full Years)",
+  "total_features": 25,
+  "feature_list": [
+    "ret_1",
+    "ret_4",
+    "ret_8",
+    "ret_16",
+    "dist_ema20_atr",
+    "dist_ema50_atr",
+    "dist_ema200_atr",
+    "ema_spread_20_50",
+    "rsi_14",
+    "atr_pct",
+    "vol_ratio",
+    "candle_body_ratio",
+    "upper_wick_ratio",
+    "lower_wick_ratio",
+    "dist_to_asian_high_atr",
+    "dist_to_asian_low_atr",
+    "dxy_ret_1d",
+    "us10y_diff_1d",
+    "bund_vs_us10y_1d",
+    "stoxx_vs_spy_1d",
+    "vix_diff_1d",
+    "risk_sentiment",
+    "gold_ret_1d",
+    "sin_hour",
+    "cos_hour"
+  ],
+  "feature_metadata": {
+    "ret_1": {
+      "category": "Microstructure Momentum",
+      "formula": "close.pct_change(1)",
+      "causal_shift": 1,
+      "description": "Immediate 15-minute price return."
+    },
+    "ret_4": {
+      "category": "Microstructure Momentum",
+      "formula": "close.pct_change(4)",
+      "causal_shift": 1,
+      "description": "1-hour intermediate momentum."
+    },
+    "ret_8": {
+      "category": "Microstructure Momentum",
+      "formula": "close.pct_change(8)",
+      "causal_shift": 1,
+      "description": "2-hour intermediate momentum."
+    },
+    "ret_16": {
+      "category": "Microstructure Momentum",
+      "formula": "close.pct_change(16)",
+      "causal_shift": 1,
+      "description": "4-hour trend momentum frequency."
+    },
+    "dist_ema20_atr": {
+      "category": "Trend Distance",
+      "formula": "((close - ema20) * 10000) / atr14",
+      "causal_shift": 1,
+      "description": "Short-term dynamic pullback stretch normalized by ATR."
+    },
+    "dist_ema50_atr": {
+      "category": "Trend Distance",
+      "formula": "((close - ema50) * 10000) / atr14",
+      "causal_shift": 1,
+      "description": "Intermediate trend baseline distance."
+    },
+    "dist_ema200_atr": {
+      "category": "Trend Distance",
+      "formula": "((close - ema200) * 10000) / atr14",
+      "causal_shift": 1,
+      "description": "Structural multi-day trend anchor."
+    },
+    "ema_spread_20_50": {
+      "category": "Trend Distance",
+      "formula": "dist_ema20_atr - dist_ema50_atr",
+      "causal_shift": 1,
+      "description": "Moving average fan expansion velocity."
+    },
+    "rsi_14": {
+      "category": "Oscillator",
+      "formula": "rsi(close, 14)",
+      "causal_shift": 1,
+      "description": "14-period relative strength index."
+    },
+    "atr_pct": {
+      "category": "Volatility Regime",
+      "formula": "atr14 / close",
+      "causal_shift": 1,
+      "description": "Normalized volatility regime."
+    },
+    "vol_ratio": {
+      "category": "Volume Dynamics",
+      "formula": "volume / volume.rolling(20).mean()",
+      "causal_shift": 1,
+      "description": "Volume expansion vs. 20-period moving average."
+    },
+    "candle_body_ratio": {
+      "category": "Candle Geometry",
+      "formula": "abs(close - open) / (high - low)",
+      "causal_shift": 1,
+      "description": "Internal impulse conviction vs. total range."
+    },
+    "upper_wick_ratio": {
+      "category": "Candle Geometry",
+      "formula": "(high - max(open, close)) / (high - low)",
+      "causal_shift": 1,
+      "description": "Upper shadow supply absorption."
+    },
+    "lower_wick_ratio": {
+      "category": "Candle Geometry",
+      "formula": "(min(open, close) - low) / (high - low)",
+      "causal_shift": 1,
+      "description": "Lower shadow demand absorption."
+    },
+    "dist_to_asian_high_atr": {
+      "category": "Session Liquidity",
+      "formula": "((close - asian_high) * 10000) / atr14",
+      "causal_shift": 1,
+      "description": "Distance to Asian session high."
+    },
+    "dist_to_asian_low_atr": {
+      "category": "Session Liquidity",
+      "formula": "((close - asian_low) * 10000) / atr14",
+      "causal_shift": 1,
+      "description": "Distance to Asian session low."
+    },
+    "dxy_ret_1d": {
+      "category": "Macro Currency Anchor",
+      "formula": "dxy.pct_change(1)",
+      "causal_shift": 1,
+      "description": "Daily US Dollar Index momentum."
+    },
+    "us10y_diff_1d": {
+      "category": "Macro Yield Anchor",
+      "formula": "us10y.diff(1)",
+      "causal_shift": 1,
+      "description": "Daily change in US 10-year Treasury yield."
+    },
+    "bund_vs_us10y_1d": {
+      "category": "Sovereign Carry Spread",
+      "formula": "(-bund_ret_1d) - (us10y_diff_1d / 100)",
+      "causal_shift": 1,
+      "description": "Bilateral German Bund vs. US Treasury yield spread momentum."
+    },
+    "stoxx_vs_spy_1d": {
+      "category": "Regional Equity Flow",
+      "formula": "stoxx_ret_1d - spy_ret_1d",
+      "causal_shift": 1,
+      "description": "European vs. US relative equity performance."
+    },
+    "vix_diff_1d": {
+      "category": "Volatility Shock",
+      "formula": "vix.diff(1)",
+      "causal_shift": 1,
+      "description": "Daily change in market volatility shock index."
+    },
+    "risk_sentiment": {
+      "category": "Cross-Asset Sentiment",
+      "formula": "spy_z - vix_z",
+      "causal_shift": 1,
+      "description": "Composite cross-asset risk appetite index."
+    },
+    "gold_ret_1d": {
+      "category": "Macro Inflation / Real Rate",
+      "formula": "gold.pct_change(1)",
+      "causal_shift": 1,
+      "description": "Daily gold bullion return."
+    },
+    "sin_hour": {
+      "category": "Cyclical Clock",
+      "formula": "sin(2 * pi * hour / 24)",
+      "causal_shift": 1,
+      "description": "Intraday harmonic session clock."
+    },
+    "cos_hour": {
+      "category": "Cyclical Clock",
+      "formula": "cos(2 * pi * hour / 24)",
+      "causal_shift": 1,
+      "description": "Intraday harmonic session clock."
+    }
+  },
+  "hardened_hyperparameters": {
+    "objective": "binary",
+    "metric": "binary_logloss",
+    "boosting_type": "gbdt",
+    "n_estimators": 150,
+    "learning_rate": 0.035,
+    "num_leaves": 15,
+    "max_depth": 4,
+    "min_child_samples": 80,
+    "feature_fraction": 0.60,
+    "bagging_fraction": 0.80,
+    "bagging_freq": 5,
+    "verbose": -1,
+    "random_state": 42
+  },
+  "verified_benchmark_metrics": {
+    "in_sample_auc": 0.6513,
+    "out_of_sample_auc": 0.6052,
+    "auc_generalization_gap": "7.08%",
+    "out_of_sample_net_r": 705.92,
+    "out_of_sample_net_pips": 7376.7,
+    "out_of_sample_win_rate": 52.58,
+    "out_of_sample_profit_factor": 1.65,
+    "out_of_sample_sharpe": 4.63,
+    "out_of_sample_max_dd_r": 12.72
+  }
+}

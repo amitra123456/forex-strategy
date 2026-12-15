@@ -1,0 +1,356 @@
+{
+  "symbol": "EURUSD",
+  "evaluated_at": "2026-10-04T17:37:11.043184+00:00",
+  "total_bars": 100000,
+  "n_train_bars": 70000,
+  "n_test_bars": 29900,
+  "total_episodes": 51498,
+  "is_episodes": 35914,
+  "oos_episodes": 15530,
+  "model_a_pure_ortho": {
+    "features": [
+      "trade_direction",
+      "directional_stretch_ema20",
+      "directional_stretch_ema50",
+      "directional_stretch_ema200",
+      "prior_run_3_with_dir",
+      "prior_run_6_with_dir",
+      "eur_vs_usd_flow_3_tail",
+      "supportive_wick_ratio",
+      "opposing_wick_ratio",
+      "bar_range_vs_atr",
+      "bund_vs_us10y_tailwind",
+      "stoxx_vs_spy_tailwind",
+      "yield_tailwind",
+      "sentiment_tailwind",
+      "vix_shock_magnitude",
+      "vol_ratio",
+      "vol_spike_exhaustion",
+      "dxy_tailwind",
+      "asian_sweep_trap",
+      "headroom_asian",
+      "headroom_pdh_pdl",
+      "asian_range_vs_atr"
+    ],
+    "is_auc": 0.7283037922985737,
+    "oos_auc": 0.6282934161975022,
+    "generalization_gap": "13.73%",
+    "top_shap_features": [
+      {
+        "feature": "asian_range_vs_atr",
+        "mean_abs_shap": 0.13128899897990212
+      },
+      {
+        "feature": "directional_stretch_ema50",
+        "mean_abs_shap": 0.11003944721460361
+      },
+      {
+        "feature": "directional_stretch_ema200",
+        "mean_abs_shap": 0.08619830451186519
+      },
+      {
+        "feature": "headroom_asian",
+        "mean_abs_shap": 0.07420294142148777
+      },
+      {
+        "feature": "vol_ratio",
+        "mean_abs_shap": 0.05431379094712961
+      },
+      {
+        "feature": "sentiment_tailwind",
+        "mean_abs_shap": 0.04792469321895042
+      },
+      {
+        "feature": "eur_vs_usd_flow_3_tail",
+        "mean_abs_shap": 0.047575544376371376
+      },
+      {
+        "feature": "headroom_pdh_pdl",
+        "mean_abs_shap": 0.04201606912528606
+      },
+      {
+        "feature": "directional_stretch_ema20",
+        "mean_abs_shap": 0.03339389990300551
+      },
+      {
+        "feature": "bund_vs_us10y_tailwind",
+        "mean_abs_shap": 0.03003878766634391
+      },
+      {
+        "feature": "vix_shock_magnitude",
+        "mean_abs_shap": 0.019186802350781174
+      },
+      {
+        "feature": "trade_direction",
+        "mean_abs_shap": 0.0174839732406642
+      },
+      {
+        "feature": "stoxx_vs_spy_tailwind",
+        "mean_abs_shap": 0.01675734279472817
+      },
+      {
+        "feature": "yield_tailwind",
+        "mean_abs_shap": 0.01572145326266843
+      },
+      {
+        "feature": "prior_run_6_with_dir",
+        "mean_abs_shap": 0.009906204820906334
+      },
+      {
+        "feature": "supportive_wick_ratio",
+        "mean_abs_shap": 0.005490289974143911
+      },
+      {
+        "feature": "dxy_tailwind",
+        "mean_abs_shap": 0.0026348460882747934
+      },
+      {
+        "feature": "prior_run_3_with_dir",
+        "mean_abs_shap": 0.002604873042626284
+      },
+      {
+        "feature": "bar_range_vs_atr",
+        "mean_abs_shap": 0.0022605253806182025
+      },
+      {
+        "feature": "vol_spike_exhaustion",
+        "mean_abs_shap": 0.002061313564841342
+      },
+      {
+        "feature": "opposing_wick_ratio",
+        "mean_abs_shap": 0.0008807563823575439
+      },
+      {
+        "feature": "asian_sweep_trap",
+        "mean_abs_shap": 0.0
+      }
+    ]
+  },
+  "model_b_confluence": {
+    "features": [
+      "primary_prob",
+      "conviction_strength",
+      "trade_direction",
+      "directional_stretch_ema20",
+      "directional_stretch_ema50",
+      "directional_stretch_ema200",
+      "prior_run_3_with_dir",
+      "prior_run_6_with_dir",
+      "eur_vs_usd_flow_3_tail",
+      "supportive_wick_ratio",
+      "opposing_wick_ratio",
+      "bar_range_vs_atr",
+      "bund_vs_us10y_tailwind",
+      "stoxx_vs_spy_tailwind",
+      "yield_tailwind",
+      "sentiment_tailwind",
+      "vix_shock_magnitude",
+      "vol_ratio",
+      "vol_spike_exhaustion",
+      "dxy_tailwind",
+      "asian_sweep_trap",
+      "headroom_asian",
+      "headroom_pdh_pdl",
+      "asian_range_vs_atr"
+    ],
+    "is_auc": 0.7360943219272531,
+    "oos_auc": 0.6617006226556463,
+    "generalization_gap": "10.11%",
+    "top_shap_features": [
+      {
+        "feature": "conviction_strength",
+        "mean_abs_shap": 0.5171577192853695
+      },
+      {
+        "feature": "primary_prob",
+        "mean_abs_shap": 0.14145462865164973
+      },
+      {
+        "feature": "directional_stretch_ema20",
+        "mean_abs_shap": 0.06942038112773792
+      },
+      {
+        "feature": "asian_range_vs_atr",
+        "mean_abs_shap": 0.058023595536672176
+      },
+      {
+        "feature": "headroom_asian",
+        "mean_abs_shap": 0.05642089129576031
+      },
+      {
+        "feature": "eur_vs_usd_flow_3_tail",
+        "mean_abs_shap": 0.0550449590528966
+      },
+      {
+        "feature": "directional_stretch_ema50",
+        "mean_abs_shap": 0.04624427541308833
+      },
+      {
+        "feature": "directional_stretch_ema200",
+        "mean_abs_shap": 0.04211251014844302
+      },
+      {
+        "feature": "sentiment_tailwind",
+        "mean_abs_shap": 0.03188299822927653
+      },
+      {
+        "feature": "headroom_pdh_pdl",
+        "mean_abs_shap": 0.022743886841632605
+      },
+      {
+        "feature": "prior_run_6_with_dir",
+        "mean_abs_shap": 0.01996438660418691
+      },
+      {
+        "feature": "bund_vs_us10y_tailwind",
+        "mean_abs_shap": 0.018655201984149154
+      },
+      {
+        "feature": "vix_shock_magnitude",
+        "mean_abs_shap": 0.017181447017801353
+      },
+      {
+        "feature": "vol_ratio",
+        "mean_abs_shap": 0.014979171567963561
+      },
+      {
+        "feature": "yield_tailwind",
+        "mean_abs_shap": 0.014397566548565955
+      },
+      {
+        "feature": "stoxx_vs_spy_tailwind",
+        "mean_abs_shap": 0.01126240537742112
+      },
+      {
+        "feature": "prior_run_3_with_dir",
+        "mean_abs_shap": 0.004002690474996084
+      },
+      {
+        "feature": "vol_spike_exhaustion",
+        "mean_abs_shap": 0.002822041465699577
+      },
+      {
+        "feature": "opposing_wick_ratio",
+        "mean_abs_shap": 0.0023504647574199198
+      },
+      {
+        "feature": "bar_range_vs_atr",
+        "mean_abs_shap": 0.0013916485245907809
+      },
+      {
+        "feature": "trade_direction",
+        "mean_abs_shap": 0.0006457024458773841
+      },
+      {
+        "feature": "dxy_tailwind",
+        "mean_abs_shap": 0.0006158196428175083
+      },
+      {
+        "feature": "supportive_wick_ratio",
+        "mean_abs_shap": 0.0001929052345164783
+      },
+      {
+        "feature": "asian_sweep_trap",
+        "mean_abs_shap": 0.0
+      }
+    ]
+  },
+  "hurdle_backtest": [
+    {
+      "model": "Pure_Ortho",
+      "hurdle": 0.48,
+      "trades": 15522,
+      "win_rate": 67.15,
+      "net_r": 6713.73,
+      "profit_factor": 2.32
+    },
+    {
+      "model": "Confluence",
+      "hurdle": 0.48,
+      "trades": 15520,
+      "win_rate": 67.15,
+      "net_r": 6711.47,
+      "profit_factor": 2.32
+    },
+    {
+      "model": "Pure_Ortho",
+      "hurdle": 0.5,
+      "trades": 15504,
+      "win_rate": 67.2,
+      "net_r": 6723.2,
+      "profit_factor": 2.32
+    },
+    {
+      "model": "Confluence",
+      "hurdle": 0.5,
+      "trades": 15514,
+      "win_rate": 67.15,
+      "net_r": 6711.07,
+      "profit_factor": 2.32
+    },
+    {
+      "model": "Pure_Ortho",
+      "hurdle": 0.52,
+      "trades": 15473,
+      "win_rate": 67.25,
+      "net_r": 6724.33,
+      "profit_factor": 2.33
+    },
+    {
+      "model": "Confluence",
+      "hurdle": 0.52,
+      "trades": 15511,
+      "win_rate": 67.15,
+      "net_r": 6709.8,
+      "profit_factor": 2.32
+    },
+    {
+      "model": "Pure_Ortho",
+      "hurdle": 0.54,
+      "trades": 15436,
+      "win_rate": 67.35,
+      "net_r": 6742.13,
+      "profit_factor": 2.34
+    },
+    {
+      "model": "Confluence",
+      "hurdle": 0.54,
+      "trades": 15490,
+      "win_rate": 67.17,
+      "net_r": 6707.33,
+      "profit_factor": 2.32
+    },
+    {
+      "model": "Pure_Ortho",
+      "hurdle": 0.56,
+      "trades": 15366,
+      "win_rate": 67.46,
+      "net_r": 6748.13,
+      "profit_factor": 2.35
+    },
+    {
+      "model": "Confluence",
+      "hurdle": 0.56,
+      "trades": 15431,
+      "win_rate": 67.23,
+      "net_r": 6702.33,
+      "profit_factor": 2.33
+    },
+    {
+      "model": "Pure_Ortho",
+      "hurdle": 0.58,
+      "trades": 15250,
+      "win_rate": 67.56,
+      "net_r": 6729.73,
+      "profit_factor": 2.36
+    },
+    {
+      "model": "Confluence",
+      "hurdle": 0.58,
+      "trades": 15232,
+      "win_rate": 67.4,
+      "net_r": 6670.93,
+      "profit_factor": 2.34
+    }
+  ]
+}

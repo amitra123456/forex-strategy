@@ -1,0 +1,279 @@
+{
+  "oos": [
+    {
+      "symbol": "EURUSD",
+      "m1_feats": 25,
+      "m3_feats": 25,
+      "trades": 335,
+      "win_rate": 90.7,
+      "profit_factor": 11.34,
+      "net_pips": 3876.5,
+      "max_dd_pct": -1.55,
+      "sharpe": 18.15,
+      "exits": {
+        "TP": 120,
+        "SL": 20,
+        "Time": 83,
+        "Mid": 112
+      }
+    },
+    {
+      "symbol": "GBPUSD",
+      "m1_feats": 35,
+      "m3_feats": 23,
+      "trades": 311,
+      "win_rate": 87.1,
+      "profit_factor": 8.5,
+      "net_pips": 4069.6,
+      "max_dd_pct": -1.93,
+      "sharpe": 20.21,
+      "exits": {
+        "TP": 96,
+        "SL": 32,
+        "Time": 53,
+        "Mid": 130
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "m1_feats": 26,
+      "m3_feats": 27,
+      "trades": 308,
+      "win_rate": 85.1,
+      "profit_factor": 10.68,
+      "net_pips": 3315.2,
+      "max_dd_pct": -1.95,
+      "sharpe": 15.06,
+      "exits": {
+        "TP": 61,
+        "SL": 15,
+        "Time": 85,
+        "Mid": 147
+      }
+    },
+    {
+      "symbol": "GBPJPY",
+      "m1_feats": 40,
+      "m3_feats": 19,
+      "trades": 209,
+      "win_rate": 86.6,
+      "profit_factor": 7.63,
+      "net_pips": 2889.1,
+      "max_dd_pct": -2.69,
+      "sharpe": 14.52,
+      "exits": {
+        "TP": 78,
+        "SL": 12,
+        "Time": 48,
+        "Mid": 71
+      }
+    },
+    {
+      "symbol": "EURJPY",
+      "m1_feats": 39,
+      "m3_feats": 19,
+      "trades": 683,
+      "win_rate": 80.4,
+      "profit_factor": 4.56,
+      "net_pips": 5542.7,
+      "max_dd_pct": -3.74,
+      "sharpe": 16.75,
+      "exits": {
+        "TP": 172,
+        "SL": 66,
+        "Time": 122,
+        "Mid": 323
+      }
+    },
+    {
+      "symbol": "AUDUSD",
+      "m1_feats": 31,
+      "m3_feats": 20,
+      "trades": 439,
+      "win_rate": 85.6,
+      "profit_factor": 7.16,
+      "net_pips": 2786.0,
+      "max_dd_pct": -4.0,
+      "sharpe": 15.09,
+      "exits": {
+        "TP": 102,
+        "SL": 35,
+        "Time": 94,
+        "Mid": 208
+      }
+    },
+    {
+      "symbol": "USDCAD",
+      "m1_feats": 32,
+      "m3_feats": 17,
+      "trades": 351,
+      "win_rate": 85.8,
+      "profit_factor": 5.9,
+      "net_pips": 3216.3,
+      "max_dd_pct": -2.86,
+      "sharpe": 17.15,
+      "exits": {
+        "TP": 65,
+        "SL": 34,
+        "Time": 91,
+        "Mid": 161
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "m1_feats": 26,
+      "m3_feats": 15,
+      "trades": 259,
+      "win_rate": 83.8,
+      "profit_factor": 10.06,
+      "net_pips": 45817.1,
+      "max_dd_pct": -1.31,
+      "sharpe": 13.22,
+      "exits": {
+        "TP": 59,
+        "SL": 26,
+        "Time": 80,
+        "Mid": 94
+      }
+    }
+  ],
+  "is": [
+    {
+      "symbol": "EURUSD",
+      "m1_feats": 25,
+      "m3_feats": 25,
+      "trades": 1702,
+      "win_rate": 82.3,
+      "profit_factor": 5.95,
+      "net_pips": 21501.0,
+      "max_dd_pct": -2.22,
+      "sharpe": 16.36,
+      "exits": {
+        "TP": 590,
+        "SL": 201,
+        "Time": 411,
+        "Mid": 500
+      }
+    },
+    {
+      "symbol": "GBPUSD",
+      "m1_feats": 35,
+      "m3_feats": 23,
+      "trades": 1131,
+      "win_rate": 80.2,
+      "profit_factor": 5.2,
+      "net_pips": 16006.8,
+      "max_dd_pct": -2.23,
+      "sharpe": 12.92,
+      "exits": {
+        "TP": 310,
+        "SL": 164,
+        "Time": 234,
+        "Mid": 423
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "m1_feats": 26,
+      "m3_feats": 27,
+      "trades": 954,
+      "win_rate": 81.3,
+      "profit_factor": 6.47,
+      "net_pips": 11356.8,
+      "max_dd_pct": -3.3,
+      "sharpe": 10.67,
+      "exits": {
+        "TP": 141,
+        "SL": 80,
+        "Time": 262,
+        "Mid": 471
+      }
+    },
+    {
+      "symbol": "GBPJPY",
+      "m1_feats": 40,
+      "m3_feats": 19,
+      "trades": 726,
+      "win_rate": 78.9,
+      "profit_factor": 4.65,
+      "net_pips": 10249.2,
+      "max_dd_pct": -9.05,
+      "sharpe": 11.04,
+      "exits": {
+        "TP": 260,
+        "SL": 54,
+        "Time": 170,
+        "Mid": 242
+      }
+    },
+    {
+      "symbol": "EURJPY",
+      "m1_feats": 39,
+      "m3_feats": 19,
+      "trades": 2557,
+      "win_rate": 71.6,
+      "profit_factor": 2.75,
+      "net_pips": 20183.7,
+      "max_dd_pct": -10.55,
+      "sharpe": 9.61,
+      "exits": {
+        "TP": 629,
+        "SL": 387,
+        "Time": 469,
+        "Mid": 1072
+      }
+    },
+    {
+      "symbol": "AUDUSD",
+      "m1_feats": 31,
+      "m3_feats": 20,
+      "trades": 1324,
+      "win_rate": 81.3,
+      "profit_factor": 5.52,
+      "net_pips": 8402.9,
+      "max_dd_pct": -7.23,
+      "sharpe": 11.84,
+      "exits": {
+        "TP": 264,
+        "SL": 125,
+        "Time": 268,
+        "Mid": 667
+      }
+    },
+    {
+      "symbol": "USDCAD",
+      "m1_feats": 32,
+      "m3_feats": 17,
+      "trades": 1214,
+      "win_rate": 78.9,
+      "profit_factor": 4.47,
+      "net_pips": 12885.2,
+      "max_dd_pct": -3.39,
+      "sharpe": 13.89,
+      "exits": {
+        "TP": 251,
+        "SL": 161,
+        "Time": 341,
+        "Mid": 461
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "m1_feats": 26,
+      "m3_feats": 15,
+      "trades": 797,
+      "win_rate": 90.2,
+      "profit_factor": 13.61,
+      "net_pips": 58878.1,
+      "max_dd_pct": -0.68,
+      "sharpe": 12.0,
+      "exits": {
+        "TP": 216,
+        "SL": 54,
+        "Time": 223,
+        "Mid": 304
+      }
+    }
+  ],
+  "timestamp": "2026-09-28T04:33:29.879863+00:00"
+}

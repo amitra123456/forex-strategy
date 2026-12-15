@@ -1,0 +1,1 @@
+Line 1012: st.markdown("<h3 style='color: #34d399;'>⚡ M1/M3 Advanced Strategy Tester</h3>", unsafe_allow_html=True)

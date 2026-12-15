@@ -1,0 +1,91 @@
+{
+  "strategy_name": "USDJPY_5Tier_Hybrid_Asymmetric_Elite_3_Champion",
+  "symbol": "USDJPY",
+  "timeframe": "M15",
+  "status": "APPROVED_RESEARCH_CHAMPION",
+  "saved_at": "2026-10-06T18:35:00Z",
+  "governance": {
+    "production_lock": "RESEARCH_STAGING",
+    "temporal_validation": "STRICT_ZERO_LEAKAGE_TRAIN_2014_2021_BLIND_OOS_2022_2026",
+    "breakeven_protection": "PERMANENTLY_DISABLED_BY_DESIGN",
+    "sunday_reopen_blackout": "NO_TRADES_BEFORE_MONDAY_00_00_UTC",
+    "friday_auto_liquidation": "15:45 America/New_York"
+  },
+  "risk_and_geometry": {
+    "sl_mult": 1.5,
+    "tp_mult": 4.5,
+    "reward_to_risk_ratio": 3.0,
+    "max_hold_bars": 32,
+    "max_hold_hours": 8.0,
+    "pip_multiplier": 100.0,
+    "breakeven_enabled": false
+  },
+  "model_dependencies": {
+    "mtf_5tier_bundle": "research/models/USDJPY_MTF_5TIER_12Y_models.joblib",
+    "m1_momentum_model": "models/lgbm_usdjpy_m15.joblib"
+  },
+  "core_engine": {
+    "architecture": "5_TIER_MTF_HYBRID_W1_D1_H4_H1_M15",
+    "active_setups": [
+      "BULL_BULL_BULL",
+      "BEAR_BEAR_BEAR",
+      "BEAR_BEAR_BULL"
+    ],
+    "pruned_setups": [
+      {
+        "setup": "BULL_BULL_BEAR",
+        "reason": "Empirical drag: 66.1% loss rate on USDJPY due to sharp multi-day pullbacks and BoJ intervention cascades. Pruning saves 197 stopouts and raises PF from 1.73 to 1.95."
+      }
+    ],
+    "transitions_logic": {
+      "BULL_BULL_BULL": "Prev: BULL_BULL_BULL_BEAR -> Curr: BULL_BULL_BULL_BULL (Full Bull Alignment)",
+      "BEAR_BEAR_BEAR": "Prev: BEAR_BEAR_BEAR_BULL -> Curr: BEAR_BEAR_BEAR_BEAR (Full Bear Alignment)",
+      "BEAR_BEAR_BULL": "Prev: BEAR_BEAR_BULL_BULL -> Curr: BEAR_BEAR_BULL_BEAR (Hourly Bounce Fade Short)"
+    }
+  },
+  "microstructure_confirmation": {
+    "m1_filter_enabled": true,
+    "m1_threshold_long": 0.52,
+    "m1_threshold_short": 0.48,
+    "rationale": "Enforcing P(M1) >= 0.52 surges Blind OOS Net Alpha from +88.1 R to +374.1 R (2.47 PF) and cuts 12Y Max Drawdown from 34.8 R to 15.6 R."
+  },
+  "daily_200_ema_wall_shield": {
+    "enabled": false,
+    "buffer_atr": 0.0,
+    "rationale": "Empirical audit proved D1 200 EMA is a trend continuation breakout zone on USDJPY rather than an impenetrable barrier. Shield OFF produces +58 R higher net profit."
+  },
+  "session_window_profiles": {
+    "profile_c_high_sharpe": {
+      "name": "London/NY Core (Recommended High Sharpe)",
+      "start_hour_utc": 7,
+      "end_hour_utc": 17,
+      "skip_hour_8": false,
+      "expected_12y_stats": {
+        "trades": 1455,
+        "win_rate": 0.496,
+        "profit_factor": 1.95,
+        "net_alpha_r": 629.8,
+        "max_drawdown_r": 15.6,
+        "blind_oos_wr": 0.565,
+        "blind_oos_pf": 2.81,
+        "blind_oos_r": 357.5
+      }
+    },
+    "profile_e_high_alpha": {
+      "name": "Tokyo + London + NY (Recommended High Alpha)",
+      "start_hour_utc": 1,
+      "end_hour_utc": 18,
+      "skip_hour_8": false,
+      "expected_12y_stats": {
+        "trades": 2223,
+        "win_rate": 0.479,
+        "profit_factor": 1.77,
+        "net_alpha_r": 796.2,
+        "max_drawdown_r": 15.6,
+        "blind_oos_wr": 0.501,
+        "blind_oos_pf": 2.13,
+        "blind_oos_r": 392.0
+      }
+    }
+  }
+}

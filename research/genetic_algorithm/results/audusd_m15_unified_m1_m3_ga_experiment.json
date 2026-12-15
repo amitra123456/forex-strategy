@@ -1,0 +1,51 @@
+{
+  "symbol": "AUDUSD",
+  "architecture": "M1 + Unified M3",
+  "champion_genes": {
+    "sl_atr_mult": 4.75,
+    "tp_atr_mult": 6.93,
+    "max_hold_bars": 26,
+    "long_thresh": 0.552,
+    "short_thresh": 0.437,
+    "unified_threshold": 0.538,
+    "breakeven_trigger_pips": 22.2,
+    "enable_breakeven": false
+  },
+  "in_sample": {
+    "trades": 210,
+    "win_rate_pct": 94.76,
+    "profit_factor": 47.42,
+    "total_pips": 7541.5,
+    "max_dd_pips": 36.1,
+    "max_dd_pct": 7.22,
+    "fitness": 45375.728
+  },
+  "out_of_sample": {
+    "trades": 73,
+    "win_rate_pct": 94.52,
+    "profit_factor": 25.73,
+    "total_pips": 1823.0,
+    "max_dd_pips": 27.2,
+    "max_dd_pct": 5.44,
+    "fitness": 14546.73
+  },
+  "one_year_verification": {
+    "net_return_pct": 3.57,
+    "total_pips": 1785.4,
+    "sharpe": 31.26,
+    "max_dd_pct": -0.01,
+    "win_rate_pct": 98.2,
+    "profit_factor": 271.52,
+    "trades": 57,
+    "final_equity": 103570.8,
+    "total_traded_dollar": 794982.4,
+    "avg_trade_notional": 13947.06,
+    "win_count": 56,
+    "loss_count": 1,
+    "avg_win_dollar": 64.0,
+    "avg_loss_dollar": 13.2,
+    "win_loss_payoff": 4.85,
+    "total_slippage_cost": 91.2,
+    "spread_pips": 0.8
+  }
+}

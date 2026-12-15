@@ -1,0 +1,237 @@
+{
+  "EURUSD": {
+    "current_params": {
+      "sl_atr_mult": 3.5,
+      "tp_atr_mult": 5.0,
+      "max_hold_bars": 22,
+      "long_thresh": 0.62,
+      "short_thresh": 0.39,
+      "meta_threshold": 0.21,
+      "model3_threshold": 0.48,
+      "enable_breakeven": false,
+      "breakeven_trigger_pips": 12.4
+    },
+    "balanced_ga_params": {
+      "sl_atr_mult": 3.5,
+      "tp_atr_mult": 5.0,
+      "max_hold_bars": 22,
+      "long_thresh": 0.618,
+      "short_thresh": 0.389,
+      "meta_threshold": 0.205,
+      "model3_threshold": 0.485,
+      "breakeven_trigger_pips": 11.8,
+      "enable_breakeven": false
+    },
+    "1y_baseline_performance": {
+      "trades": 333,
+      "win_rate_pct": 84.1,
+      "profit_factor": 10.24,
+      "total_pips": 5605.7,
+      "max_dd_pct": 0.0
+    },
+    "1y_balanced_ga_performance": {
+      "trades": 333,
+      "win_rate_pct": 84.4,
+      "profit_factor": 10.55,
+      "total_pips": 5672.8,
+      "max_dd_pct": 0.0
+    },
+    "oos_metrics": {
+      "trades": 405,
+      "win_rate_pct": 84.94,
+      "profit_factor": 11.94,
+      "total_pips": 7888.2,
+      "max_dd_pips": 44.3,
+      "max_dd_pct": 8.87,
+      "fitness": 1953.881
+    }
+  },
+  "GBPUSD": {
+    "current_params": {
+      "sl_atr_mult": 1.5,
+      "tp_atr_mult": 3.0,
+      "max_hold_bars": 12,
+      "long_thresh": 0.53,
+      "short_thresh": 0.47,
+      "meta_threshold": 0.08,
+      "model3_threshold": 0.5,
+      "enable_breakeven": true,
+      "breakeven_trigger_pips": 12.0
+    },
+    "balanced_ga_params": {
+      "sl_atr_mult": 3.13,
+      "tp_atr_mult": 5.92,
+      "max_hold_bars": 21,
+      "long_thresh": 0.606,
+      "short_thresh": 0.393,
+      "meta_threshold": 0.406,
+      "model3_threshold": 0.472,
+      "breakeven_trigger_pips": 11.3,
+      "enable_breakeven": false
+    },
+    "1y_baseline_performance": {
+      "trades": 2160,
+      "win_rate_pct": 23.7,
+      "profit_factor": 1.59,
+      "total_pips": 4065.3,
+      "max_dd_pct": 0.0
+    },
+    "1y_balanced_ga_performance": {
+      "trades": 323,
+      "win_rate_pct": 82.4,
+      "profit_factor": 7.86,
+      "total_pips": 7006.3,
+      "max_dd_pct": 0.0
+    },
+    "oos_metrics": {
+      "trades": 318,
+      "win_rate_pct": 82.39,
+      "profit_factor": 9.33,
+      "total_pips": 7755.4,
+      "max_dd_pips": 70.2,
+      "max_dd_pct": 14.05,
+      "fitness": 1757.479
+    }
+  },
+  "USDJPY": {
+    "current_params": {
+      "sl_atr_mult": 2.0,
+      "tp_atr_mult": 3.0,
+      "max_hold_bars": 12,
+      "long_thresh": 0.6,
+      "short_thresh": 0.4,
+      "meta_threshold": 0.52,
+      "model3_threshold": 0.51,
+      "enable_breakeven": false,
+      "breakeven_trigger_pips": 10.7
+    },
+    "balanced_ga_params": {
+      "sl_atr_mult": 3.82,
+      "tp_atr_mult": 5.96,
+      "max_hold_bars": 10,
+      "long_thresh": 0.65,
+      "short_thresh": 0.35,
+      "meta_threshold": 0.176,
+      "model3_threshold": 0.4,
+      "breakeven_trigger_pips": 7.7,
+      "enable_breakeven": false
+    },
+    "1y_baseline_performance": {
+      "trades": 276,
+      "win_rate_pct": 71.7,
+      "profit_factor": 4.19,
+      "total_pips": 3727.1,
+      "max_dd_pct": 0.0
+    },
+    "1y_balanced_ga_performance": {
+      "trades": 263,
+      "win_rate_pct": 80.6,
+      "profit_factor": 7.29,
+      "total_pips": 4733.4,
+      "max_dd_pct": 0.0
+    },
+    "oos_metrics": {
+      "trades": 610,
+      "win_rate_pct": 77.21,
+      "profit_factor": 6.2,
+      "total_pips": 8671.4,
+      "max_dd_pips": 80.8,
+      "max_dd_pct": 16.16,
+      "fitness": 1391.429
+    }
+  },
+  "AUDUSD": {
+    "current_params": {
+      "sl_atr_mult": 3.0,
+      "tp_atr_mult": 4.5,
+      "max_hold_bars": 7,
+      "long_thresh": 0.6,
+      "short_thresh": 0.4,
+      "meta_threshold": 0.3,
+      "model3_threshold": 0.55,
+      "enable_breakeven": true,
+      "breakeven_trigger_pips": 6.2
+    },
+    "balanced_ga_params": {
+      "sl_atr_mult": 4.0,
+      "tp_atr_mult": 4.24,
+      "max_hold_bars": 26,
+      "long_thresh": 0.65,
+      "short_thresh": 0.388,
+      "meta_threshold": 0.543,
+      "model3_threshold": 0.537,
+      "breakeven_trigger_pips": 6.5,
+      "enable_breakeven": false
+    },
+    "1y_baseline_performance": {
+      "trades": 336,
+      "win_rate_pct": 63.1,
+      "profit_factor": 4.61,
+      "total_pips": 1922.0,
+      "max_dd_pct": 0.0
+    },
+    "1y_balanced_ga_performance": {
+      "trades": 203,
+      "win_rate_pct": 93.1,
+      "profit_factor": 19.76,
+      "total_pips": 3208.7,
+      "max_dd_pct": 0.0
+    },
+    "oos_metrics": {
+      "trades": 289,
+      "win_rate_pct": 82.7,
+      "profit_factor": 7.84,
+      "total_pips": 3517.3,
+      "max_dd_pips": 38.8,
+      "max_dd_pct": 7.77,
+      "fitness": 840.819
+    }
+  },
+  "EURGBP": {
+    "current_params": {
+      "sl_atr_mult": 2.0,
+      "tp_atr_mult": 3.6,
+      "max_hold_bars": 12,
+      "long_thresh": 0.6,
+      "short_thresh": 0.4,
+      "meta_threshold": 0.41,
+      "model3_threshold": 0.52,
+      "enable_breakeven": false,
+      "breakeven_trigger_pips": 2.4
+    },
+    "balanced_ga_params": {
+      "sl_atr_mult": 4.0,
+      "tp_atr_mult": 2.62,
+      "max_hold_bars": 11,
+      "long_thresh": 0.595,
+      "short_thresh": 0.384,
+      "meta_threshold": 0.281,
+      "model3_threshold": 0.43,
+      "breakeven_trigger_pips": 9.3,
+      "enable_breakeven": false
+    },
+    "1y_baseline_performance": {
+      "trades": 77,
+      "win_rate_pct": 72.7,
+      "profit_factor": 4.11,
+      "total_pips": 339.1,
+      "max_dd_pct": 0.0
+    },
+    "1y_balanced_ga_performance": {
+      "trades": 66,
+      "win_rate_pct": 80.3,
+      "profit_factor": 4.57,
+      "total_pips": 238.1,
+      "max_dd_pct": 0.0
+    },
+    "oos_metrics": {
+      "trades": 301,
+      "win_rate_pct": 71.76,
+      "profit_factor": 3.24,
+      "total_pips": 933.2,
+      "max_dd_pips": 40.3,
+      "max_dd_pct": 8.06,
+      "fitness": 79.672
+    }
+  }
+}

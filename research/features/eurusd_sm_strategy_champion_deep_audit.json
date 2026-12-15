@@ -1,0 +1,310 @@
+{
+  "SM_Trend_Sweep_1.7TP": {
+    "sl_mult": 1.2,
+    "tp_mult": 1.7,
+    "max_hold": 32,
+    "all_trades": 59,
+    "all_wr": 64.4,
+    "all_pf": 2.56,
+    "all_net_r": 32.83,
+    "all_pips": 177.4,
+    "all_dd": 5.0,
+    "all_sharpe": 10.71,
+    "recovery": 6.57,
+    "in_sample": {
+      "trades": 44,
+      "win_rate": 68.2,
+      "pf": 3.04,
+      "net_r": 28.5,
+      "max_dd": 2.0,
+      "sharpe": 12.77
+    },
+    "oos_holdout": {
+      "trades": 15,
+      "win_rate": 53.3,
+      "pf": 1.62,
+      "net_r": 4.33,
+      "max_dd": 5.0,
+      "sharpe": 5.2
+    },
+    "yearly": {
+      "2022": {
+        "trades": 2,
+        "win_rate": 0.0,
+        "pf": 0.0,
+        "net_r": -2.0,
+        "max_dd": 1.0,
+        "sharpe": -22449944.32
+      },
+      "2023": {
+        "trades": 18,
+        "win_rate": 72.2,
+        "pf": 3.68,
+        "net_r": 13.42,
+        "max_dd": 2.0,
+        "sharpe": 15.02
+      },
+      "2024": {
+        "trades": 14,
+        "win_rate": 71.4,
+        "pf": 3.54,
+        "net_r": 10.17,
+        "max_dd": 1.0,
+        "sharpe": 14.39
+      },
+      "2025": {
+        "trades": 14,
+        "win_rate": 57.1,
+        "pf": 1.89,
+        "net_r": 5.33,
+        "max_dd": 3.0,
+        "sharpe": 6.89
+      },
+      "2026": {
+        "trades": 11,
+        "win_rate": 63.6,
+        "pf": 2.48,
+        "net_r": 5.92,
+        "max_dd": 1.0,
+        "sharpe": 9.9
+      }
+    },
+    "monte_carlo": {
+      "p5_net_r": 18.33,
+      "p50_net_r": 32.83,
+      "p95_net_r": 47.33,
+      "p95_dd": 6.58
+    }
+  },
+  "SM_Trend_Sweep_3.0TP": {
+    "sl_mult": 2.0,
+    "tp_mult": 3.0,
+    "max_hold": 36,
+    "all_trades": 58,
+    "all_wr": 58.6,
+    "all_pf": 2.18,
+    "all_net_r": 27.65,
+    "all_pips": 249.1,
+    "all_dd": 2.35,
+    "all_sharpe": 8.69,
+    "recovery": 11.77,
+    "in_sample": {
+      "trades": 44,
+      "win_rate": 61.4,
+      "pf": 2.38,
+      "net_r": 23.5,
+      "max_dd": 2.0,
+      "sharpe": 9.74
+    },
+    "oos_holdout": {
+      "trades": 14,
+      "win_rate": 50.0,
+      "pf": 1.65,
+      "net_r": 4.15,
+      "max_dd": 2.35,
+      "sharpe": 5.28
+    },
+    "yearly": {
+      "2022": {
+        "trades": 2,
+        "win_rate": 0.0,
+        "pf": 0.0,
+        "net_r": -2.0,
+        "max_dd": 1.0,
+        "sharpe": -22449944.32
+      },
+      "2023": {
+        "trades": 18,
+        "win_rate": 61.1,
+        "pf": 2.36,
+        "net_r": 9.5,
+        "max_dd": 2.0,
+        "sharpe": 9.45
+      },
+      "2024": {
+        "trades": 14,
+        "win_rate": 78.6,
+        "pf": 5.5,
+        "net_r": 13.5,
+        "max_dd": 1.0,
+        "sharpe": 20.34
+      },
+      "2025": {
+        "trades": 14,
+        "win_rate": 42.9,
+        "pf": 1.22,
+        "net_r": 1.65,
+        "max_dd": 2.35,
+        "sharpe": 2.11
+      },
+      "2026": {
+        "trades": 10,
+        "win_rate": 60.0,
+        "pf": 2.25,
+        "net_r": 5.0,
+        "max_dd": 1.0,
+        "sharpe": 8.69
+      }
+    },
+    "monte_carlo": {
+      "p5_net_r": 12.0,
+      "p50_net_r": 27.65,
+      "p95_net_r": 42.65,
+      "p95_dd": 7.35
+    }
+  },
+  "SM_Pullback_Inflection_3.0TP": {
+    "sl_mult": 2.0,
+    "tp_mult": 3.0,
+    "max_hold": 36,
+    "all_trades": 57,
+    "all_wr": 52.6,
+    "all_pf": 1.73,
+    "all_net_r": 18.92,
+    "all_pips": 243.0,
+    "all_dd": 3.5,
+    "all_sharpe": 5.97,
+    "recovery": 5.41,
+    "in_sample": {
+      "trades": 36,
+      "win_rate": 50.0,
+      "pf": 1.58,
+      "net_r": 9.92,
+      "max_dd": 3.0,
+      "sharpe": 4.95
+    },
+    "oos_holdout": {
+      "trades": 21,
+      "win_rate": 57.1,
+      "pf": 2.0,
+      "net_r": 9.0,
+      "max_dd": 3.5,
+      "sharpe": 7.59
+    },
+    "yearly": {
+      "2022": {
+        "trades": 3,
+        "win_rate": 33.3,
+        "pf": 0.75,
+        "net_r": -0.5,
+        "max_dd": 2.0,
+        "sharpe": -2.59
+      },
+      "2023": {
+        "trades": 15,
+        "win_rate": 66.7,
+        "pf": 3.68,
+        "net_r": 10.92,
+        "max_dd": 3.0,
+        "sharpe": 14.2
+      },
+      "2024": {
+        "trades": 10,
+        "win_rate": 40.0,
+        "pf": 1.0,
+        "net_r": 0.0,
+        "max_dd": 3.0,
+        "sharpe": 0.0
+      },
+      "2025": {
+        "trades": 13,
+        "win_rate": 46.2,
+        "pf": 1.29,
+        "net_r": 2.0,
+        "max_dd": 2.0,
+        "sharpe": 2.66
+      },
+      "2026": {
+        "trades": 16,
+        "win_rate": 56.2,
+        "pf": 1.93,
+        "net_r": 6.5,
+        "max_dd": 3.5,
+        "sharpe": 7.12
+      }
+    },
+    "monte_carlo": {
+      "p5_net_r": 3.0,
+      "p50_net_r": 18.92,
+      "p95_net_r": 33.92,
+      "p95_dd": 9.5
+    }
+  },
+  "SM_Dual_Engine_Portfolio_3.0TP": {
+    "sl_mult": 2.0,
+    "tp_mult": 3.0,
+    "max_hold": 36,
+    "all_trades": 114,
+    "all_wr": 55.3,
+    "all_pf": 1.91,
+    "all_net_r": 45.07,
+    "all_pips": 465.8,
+    "all_dd": 4.0,
+    "all_sharpe": 7.17,
+    "recovery": 11.27,
+    "in_sample": {
+      "trades": 79,
+      "win_rate": 55.7,
+      "pf": 1.94,
+      "net_r": 31.92,
+      "max_dd": 4.0,
+      "sharpe": 7.31
+    },
+    "oos_holdout": {
+      "trades": 35,
+      "win_rate": 54.3,
+      "pf": 1.86,
+      "net_r": 13.15,
+      "max_dd": 3.5,
+      "sharpe": 6.76
+    },
+    "yearly": {
+      "2022": {
+        "trades": 5,
+        "win_rate": 20.0,
+        "pf": 0.38,
+        "net_r": -2.5,
+        "max_dd": 3.0,
+        "sharpe": -10.04
+      },
+      "2023": {
+        "trades": 32,
+        "win_rate": 62.5,
+        "pf": 2.71,
+        "net_r": 18.92,
+        "max_dd": 3.0,
+        "sharpe": 11.04
+      },
+      "2024": {
+        "trades": 24,
+        "win_rate": 62.5,
+        "pf": 2.5,
+        "net_r": 13.5,
+        "max_dd": 4.0,
+        "sharpe": 10.21
+      },
+      "2025": {
+        "trades": 27,
+        "win_rate": 44.4,
+        "pf": 1.25,
+        "net_r": 3.65,
+        "max_dd": 3.35,
+        "sharpe": 2.43
+      },
+      "2026": {
+        "trades": 26,
+        "win_rate": 57.7,
+        "pf": 2.05,
+        "net_r": 11.5,
+        "max_dd": 3.5,
+        "sharpe": 7.88
+      }
+    },
+    "monte_carlo": {
+      "p5_net_r": 23.5,
+      "p50_net_r": 45.07,
+      "p95_net_r": 66.92,
+      "p95_dd": 10.5
+    }
+  }
+}

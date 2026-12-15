@@ -1,0 +1,142 @@
+{
+  "60d": {
+    "half_life_days": 60,
+    "mean_auc": 0.5988,
+    "mean_logloss": 0.6866,
+    "mean_accuracy_pct": 57.05,
+    "fold_aucs": [
+      0.5168,
+      0.5098,
+      0.636,
+      0.6696,
+      0.6616
+    ],
+    "elapsed_s": 2.22
+  },
+  "90d": {
+    "half_life_days": 90,
+    "mean_auc": 0.6048,
+    "mean_logloss": 0.6787,
+    "mean_accuracy_pct": 57.47,
+    "fold_aucs": [
+      0.5175,
+      0.5115,
+      0.6448,
+      0.6817,
+      0.6683
+    ],
+    "elapsed_s": 1.4
+  },
+  "120d": {
+    "half_life_days": 120,
+    "mean_auc": 0.6095,
+    "mean_logloss": 0.6738,
+    "mean_accuracy_pct": 57.79,
+    "fold_aucs": [
+      0.5166,
+      0.5161,
+      0.6492,
+      0.6877,
+      0.678
+    ],
+    "elapsed_s": 1.42
+  },
+  "180d": {
+    "half_life_days": 180,
+    "mean_auc": 0.6143,
+    "mean_logloss": 0.6698,
+    "mean_accuracy_pct": 58.23,
+    "fold_aucs": [
+      0.521,
+      0.5181,
+      0.6546,
+      0.6937,
+      0.6841
+    ],
+    "elapsed_s": 1.63
+  },
+  "270d": {
+    "half_life_days": 270,
+    "mean_auc": 0.6156,
+    "mean_logloss": 0.6678,
+    "mean_accuracy_pct": 58.23,
+    "fold_aucs": [
+      0.5221,
+      0.5152,
+      0.6542,
+      0.6949,
+      0.6916
+    ],
+    "elapsed_s": 1.76
+  },
+  "365d": {
+    "half_life_days": 365,
+    "mean_auc": 0.6162,
+    "mean_logloss": 0.6668,
+    "mean_accuracy_pct": 58.24,
+    "fold_aucs": [
+      0.5209,
+      0.5158,
+      0.6545,
+      0.6944,
+      0.6952
+    ],
+    "elapsed_s": 1.42
+  },
+  "540d": {
+    "half_life_days": 540,
+    "mean_auc": 0.6167,
+    "mean_logloss": 0.6668,
+    "mean_accuracy_pct": 58.38,
+    "fold_aucs": [
+      0.5256,
+      0.5191,
+      0.6516,
+      0.6953,
+      0.6921
+    ],
+    "elapsed_s": 1.35
+  },
+  "730d": {
+    "half_life_days": 730,
+    "mean_auc": 0.6166,
+    "mean_logloss": 0.6665,
+    "mean_accuracy_pct": 58.32,
+    "fold_aucs": [
+      0.5256,
+      0.5219,
+      0.6486,
+      0.6933,
+      0.6933
+    ],
+    "elapsed_s": 1.72
+  },
+  "1080d": {
+    "half_life_days": 1080,
+    "mean_auc": 0.6158,
+    "mean_logloss": 0.6667,
+    "mean_accuracy_pct": 58.36,
+    "fold_aucs": [
+      0.5268,
+      0.5199,
+      0.647,
+      0.6926,
+      0.6925
+    ],
+    "elapsed_s": 2.07
+  },
+  "uniform": {
+    "half_life_days": null,
+    "mean_auc": 0.6148,
+    "mean_logloss": 0.6654,
+    "mean_accuracy_pct": 58.16,
+    "fold_aucs": [
+      0.5256,
+      0.5208,
+      0.6474,
+      0.6892,
+      0.6913
+    ],
+    "elapsed_s": 1.97
+  }
+}

@@ -1,0 +1,35 @@
+    # ---------------- TELEMETRY & COMMAND MATRIX TABLE ----------------
+    st.markdown("<div style='height:6px;'></div>", unsafe_allow_html=True)
+    c_mat_title, c_mat_act = st.columns([3.2, 1.2])
+    with c_mat_title:
+        st.markdown("#### 🏛️ Multi-Asset Command & Telemetry Matrix")
+        st.caption("Active strategy parameters, AI model registry, and real-time execution signals across all 8 currency pairs.")
+    with c_mat_act:
+        st.markdown("<div style='height:4px;'></div>", unsafe_allow_html=True)
+        if st.button("🔄 Refresh Telemetry Matrix", key="refresh_desk_matrix_btn", use_container_width=True, help="Force refresh real-time market prices, Model 1 probabilities, and Model 3 confluence gates."):
+            st.cache_data.clear()
+            st.rerun()
+
+    def format_compact_session(raw_sess: str) -> str:
+        s = str(raw_sess)
+        if "London & Post-Close" in s:
+            return "Lon & NY Close"
+        if "London & NY" in s:
+            return "Lon & NY"
+        if "Tokyo & NY" in s:
+            return "Tok & NY"
+        if "Tokyo & London" in s:
+            return "Tok & Lon"
+        if "Asian & London" in s:
+            return "Asia & Lon"
+        if "All Sessions" in s or "24/5" in s:
+            return "24/5 Global"
+        s_clean = re.sub(r'^[^\w]+', '', s).split('(')[0].strip()
+        return s_clean[:14] + '..' if len(s_clean) > 16 else s_clean
+
+    def fetch_matrix_telemetry(connected_mt5: bool):
+        all_syms = [s for s in FOREX_PAIRS.keys() if s != "EURGBP"]
+        data = {}
+
+        # Pre-fetch live positions if MT5 is connected
+        open_pos_map = {}

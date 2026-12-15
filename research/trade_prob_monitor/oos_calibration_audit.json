@@ -1,0 +1,578 @@
+{
+  "generated_utc": "2026-12-14T17:09:27.854909+00:00",
+  "oos_evaluations": {
+    "CROSS_ASSET_80H (777880)": {
+      "dev_trades": 1360,
+      "oos_trades": 577,
+      "dev_snaps": 5257,
+      "oos_snaps": 2242,
+      "platt_a": 1.0167,
+      "platt_b": 0.3923,
+      "entry_win_rate": 0.4125,
+      "entry_exp_r": 0.1414,
+      "avg_hold_h": 24.75,
+      "oos_base_rate": 0.4233,
+      "brier_base": 0.2441,
+      "brier_raw": 0.1728,
+      "brier_cal": 0.1678,
+      "brier_skill_score": 0.3126,
+      "ece_raw": 0.0595,
+      "ece_cal": 0.0202,
+      "oos_auc_mid": 0.8723,
+      "reliability_bins": [
+        {
+          "range": "0.00-0.20",
+          "n": 268,
+          "mean_pred": 0.141,
+          "actual_win": 0.06
+        },
+        {
+          "range": "0.20-0.40",
+          "n": 1165,
+          "mean_pred": 0.299,
+          "actual_win": 0.307
+        },
+        {
+          "range": "0.40-0.60",
+          "n": 397,
+          "mean_pred": 0.465,
+          "actual_win": 0.461
+        },
+        {
+          "range": "0.60-0.80",
+          "n": 76,
+          "mean_pred": 0.663,
+          "actual_win": 0.737
+        },
+        {
+          "range": "0.80-1.00",
+          "n": 336,
+          "mean_pred": 0.98,
+          "actual_win": 1.0
+        }
+      ]
+    },
+    "AUDJPY_H1_MR (777870)": {
+      "dev_trades": 263,
+      "oos_trades": 78,
+      "dev_snaps": 761,
+      "oos_snaps": 240,
+      "platt_a": 1.0569,
+      "platt_b": 0.1371,
+      "entry_win_rate": 0.7436,
+      "entry_exp_r": 0.2393,
+      "avg_hold_h": 4.5,
+      "oos_base_rate": 0.7417,
+      "brier_base": 0.2022,
+      "brier_raw": 0.1843,
+      "brier_cal": 0.1742,
+      "brier_skill_score": 0.1384,
+      "ece_raw": 0.1581,
+      "ece_cal": 0.1278,
+      "oos_auc_mid": 0.8369,
+      "reliability_bins": [
+        {
+          "range": "0.00-0.20",
+          "n": 3,
+          "mean_pred": 0.143,
+          "actual_win": 0.333
+        },
+        {
+          "range": "0.20-0.40",
+          "n": 17,
+          "mean_pred": 0.315,
+          "actual_win": 0.412
+        },
+        {
+          "range": "0.40-0.60",
+          "n": 47,
+          "mean_pred": 0.497,
+          "actual_win": 0.489
+        },
+        {
+          "range": "0.60-0.80",
+          "n": 145,
+          "mean_pred": 0.651,
+          "actual_win": 0.828
+        },
+        {
+          "range": "0.80-1.00",
+          "n": 28,
+          "mean_pred": 0.875,
+          "actual_win": 0.964
+        }
+      ]
+    },
+    "CHFJPY_D1_TREND (777875)": {
+      "dev_trades": 34,
+      "oos_trades": 18,
+      "dev_snaps": 136,
+      "oos_snaps": 72,
+      "platt_a": 1.1341,
+      "platt_b": 0.6114,
+      "entry_win_rate": 0.5,
+      "entry_exp_r": 0.4017,
+      "avg_hold_h": 748.0,
+      "oos_base_rate": 0.5,
+      "brier_base": 0.2535,
+      "brier_raw": 0.1957,
+      "brier_cal": 0.2138,
+      "brier_skill_score": 0.1566,
+      "ece_raw": 0.0971,
+      "ece_cal": 0.1233,
+      "oos_auc_mid": 0.8258,
+      "reliability_bins": [
+        {
+          "range": "0.00-0.20",
+          "n": 1,
+          "mean_pred": 0.158,
+          "actual_win": 0.0
+        },
+        {
+          "range": "0.20-0.40",
+          "n": 6,
+          "mean_pred": 0.293,
+          "actual_win": 0.0
+        },
+        {
+          "range": "0.40-0.60",
+          "n": 31,
+          "mean_pred": 0.486,
+          "actual_win": 0.419
+        },
+        {
+          "range": "0.60-0.80",
+          "n": 18,
+          "mean_pred": 0.701,
+          "actual_win": 0.5
+        },
+        {
+          "range": "0.80-1.00",
+          "n": 16,
+          "mean_pred": 0.956,
+          "actual_win": 0.875
+        }
+      ]
+    },
+    "GLD_50MA_TREND (777890)": {
+      "dev_trades": 366,
+      "oos_trades": 161,
+      "dev_snaps": 713,
+      "oos_snaps": 311,
+      "platt_a": 1.3967,
+      "platt_b": 0.2975,
+      "entry_win_rate": 0.6025,
+      "entry_exp_r": 0.0791,
+      "avg_hold_h": 105.54,
+      "oos_base_rate": 0.5949,
+      "brier_base": 0.2424,
+      "brier_raw": 0.2137,
+      "brier_cal": 0.2019,
+      "brier_skill_score": 0.1672,
+      "ece_raw": 0.121,
+      "ece_cal": 0.0468,
+      "oos_auc_mid": 0.8435,
+      "reliability_bins": [
+        {
+          "range": "0.00-0.20",
+          "n": 20,
+          "mean_pred": 0.125,
+          "actual_win": 0.1
+        },
+        {
+          "range": "0.20-0.40",
+          "n": 20,
+          "mean_pred": 0.299,
+          "actual_win": 0.25
+        },
+        {
+          "range": "0.40-0.60",
+          "n": 195,
+          "mean_pred": 0.536,
+          "actual_win": 0.585
+        },
+        {
+          "range": "0.60-0.80",
+          "n": 36,
+          "mean_pred": 0.691,
+          "actual_win": 0.75
+        },
+        {
+          "range": "0.80-1.00",
+          "n": 40,
+          "mean_pred": 0.887,
+          "actual_win": 0.925
+        }
+      ]
+    },
+    "GBPJPY_BRACKET_GEO (777490)": {
+      "dev_trades": 2298,
+      "oos_trades": 936,
+      "dev_snaps": 8331,
+      "oos_snaps": 3411,
+      "platt_a": 1.2777,
+      "platt_b": 0.0835,
+      "entry_win_rate": 0.4412,
+      "entry_exp_r": -0.0415,
+      "avg_hold_h": 12.61,
+      "oos_base_rate": 0.4474,
+      "brier_base": 0.2479,
+      "brier_raw": 0.2016,
+      "brier_cal": 0.2,
+      "brier_skill_score": 0.1932,
+      "ece_raw": 0.0385,
+      "ece_cal": 0.0324,
+      "oos_auc_mid": 0.8018,
+      "reliability_bins": [
+        {
+          "range": "0.00-0.20",
+          "n": 320,
+          "mean_pred": 0.126,
+          "actual_win": 0.087
+        },
+        {
+          "range": "0.20-0.40",
+          "n": 643,
+          "mean_pred": 0.301,
+          "actual_win": 0.213
+        },
+        {
+          "range": "0.40-0.60",
+          "n": 1588,
+          "mean_pred": 0.473,
+          "actual_win": 0.46
+        },
+        {
+          "range": "0.60-0.80",
+          "n": 564,
+          "mean_pred": 0.694,
+          "actual_win": 0.661
+        },
+        {
+          "range": "0.80-1.00",
+          "n": 296,
+          "mean_pred": 0.88,
+          "actual_win": 0.868
+        }
+      ]
+    }
+  },
+  "counterfactual_early_exit": {
+    "CROSS_ASSET_80H (777880)": {
+      "oos_trades": 577,
+      "baseline_total_r": 81.57,
+      "baseline_pf": 1.302,
+      "baseline_wr_pct": 41.2,
+      "fixed_clock_grid": {
+        "after_4h": {
+          "p_lt_15pct": {
+            "early_cuts": 196,
+            "winners_killed": 26,
+            "losers_saved": 170,
+            "total_r": 80.16,
+            "delta_r": -1.4,
+            "total_r_slip": 76.24,
+            "delta_r_slip": -5.32,
+            "pf": 1.34,
+            "pf_slip": 1.318,
+            "wr_pct": 39.7
+          },
+          "p_lt_20pct": {
+            "early_cuts": 274,
+            "winners_killed": 53,
+            "losers_saved": 221,
+            "total_r": 76.59,
+            "delta_r": -4.97,
+            "total_r_slip": 71.11,
+            "delta_r_slip": -10.45,
+            "pf": 1.366,
+            "pf_slip": 1.332,
+            "wr_pct": 37.8
+          },
+          "p_lt_25pct": {
+            "early_cuts": 325,
+            "winners_killed": 78,
+            "losers_saved": 247,
+            "total_r": 71.2,
+            "delta_r": -10.36,
+            "total_r_slip": 64.7,
+            "delta_r_slip": -16.86,
+            "pf": 1.394,
+            "pf_slip": 1.347,
+            "wr_pct": 37.8
+          },
+          "p_lt_30pct": {
+            "early_cuts": 384,
+            "winners_killed": 117,
+            "losers_saved": 267,
+            "total_r": 70.05,
+            "delta_r": -11.52,
+            "total_r_slip": 62.37,
+            "delta_r_slip": -19.2,
+            "pf": 1.46,
+            "pf_slip": 1.395,
+            "wr_pct": 40.9
+          }
+        },
+        "after_6h": {
+          "p_lt_15pct": {
+            "early_cuts": 174,
+            "winners_killed": 23,
+            "losers_saved": 151,
+            "total_r": 81.46,
+            "delta_r": -0.1,
+            "total_r_slip": 77.98,
+            "delta_r_slip": -3.58,
+            "pf": 1.341,
+            "pf_slip": 1.322,
+            "wr_pct": 40.2
+          },
+          "p_lt_20pct": {
+            "early_cuts": 238,
+            "winners_killed": 46,
+            "losers_saved": 192,
+            "total_r": 75.91,
+            "delta_r": -5.65,
+            "total_r_slip": 71.15,
+            "delta_r_slip": -10.41,
+            "pf": 1.343,
+            "pf_slip": 1.316,
+            "wr_pct": 39.3
+          },
+          "p_lt_25pct": {
+            "early_cuts": 281,
+            "winners_killed": 68,
+            "losers_saved": 213,
+            "total_r": 72.93,
+            "delta_r": -8.64,
+            "total_r_slip": 67.31,
+            "delta_r_slip": -14.26,
+            "pf": 1.368,
+            "pf_slip": 1.332,
+            "wr_pct": 39.0
+          },
+          "p_lt_30pct": {
+            "early_cuts": 329,
+            "winners_killed": 104,
+            "losers_saved": 225,
+            "total_r": 61.71,
+            "delta_r": -19.86,
+            "total_r_slip": 55.13,
+            "delta_r_slip": -26.44,
+            "pf": 1.343,
+            "pf_slip": 1.299,
+            "wr_pct": 41.4
+          }
+        },
+        "after_12h": {
+          "p_lt_15pct": {
+            "early_cuts": 112,
+            "winners_killed": 13,
+            "losers_saved": 99,
+            "total_r": 89.15,
+            "delta_r": 7.58,
+            "total_r_slip": 86.91,
+            "delta_r_slip": 5.34,
+            "pf": 1.356,
+            "pf_slip": 1.345,
+            "wr_pct": 41.6
+          },
+          "p_lt_20pct": {
+            "early_cuts": 155,
+            "winners_killed": 27,
+            "losers_saved": 128,
+            "total_r": 89.11,
+            "delta_r": 7.55,
+            "total_r_slip": 86.01,
+            "delta_r_slip": 4.45,
+            "pf": 1.375,
+            "pf_slip": 1.359,
+            "wr_pct": 41.8
+          },
+          "p_lt_25pct": {
+            "early_cuts": 186,
+            "winners_killed": 44,
+            "losers_saved": 142,
+            "total_r": 81.14,
+            "delta_r": -0.43,
+            "total_r_slip": 77.42,
+            "delta_r_slip": -4.15,
+            "pf": 1.364,
+            "pf_slip": 1.343,
+            "wr_pct": 41.9
+          },
+          "p_lt_30pct": {
+            "early_cuts": 221,
+            "winners_killed": 64,
+            "losers_saved": 157,
+            "total_r": 68.21,
+            "delta_r": -13.35,
+            "total_r_slip": 63.79,
+            "delta_r_slip": -17.77,
+            "pf": 1.325,
+            "pf_slip": 1.3,
+            "wr_pct": 43.8
+          }
+        }
+      }
+    },
+    "AUDJPY_H1_MR (777870)": {
+      "oos_trades": 78,
+      "baseline_total_r": 18.67,
+      "baseline_pf": 1.933,
+      "baseline_wr_pct": 74.4,
+      "fixed_clock_grid": {
+        "after_4h": {
+          "p_lt_15pct": {
+            "early_cuts": 2,
+            "winners_killed": 0,
+            "losers_saved": 2,
+            "total_r": 19.12,
+            "delta_r": 0.45,
+            "total_r_slip": 19.08,
+            "delta_r_slip": 0.41,
+            "pf": 1.978,
+            "pf_slip": 1.974,
+            "wr_pct": 74.4
+          },
+          "p_lt_20pct": {
+            "early_cuts": 4,
+            "winners_killed": 1,
+            "losers_saved": 3,
+            "total_r": 18.08,
+            "delta_r": -0.58,
+            "total_r_slip": 18.0,
+            "delta_r_slip": -0.66,
+            "pf": 1.908,
+            "pf_slip": 1.9,
+            "wr_pct": 73.1
+          },
+          "p_lt_25pct": {
+            "early_cuts": 8,
+            "winners_killed": 2,
+            "losers_saved": 6,
+            "total_r": 18.12,
+            "delta_r": -0.55,
+            "total_r_slip": 17.96,
+            "delta_r_slip": -0.71,
+            "pf": 1.943,
+            "pf_slip": 1.927,
+            "wr_pct": 71.8
+          },
+          "p_lt_30pct": {
+            "early_cuts": 11,
+            "winners_killed": 3,
+            "losers_saved": 8,
+            "total_r": 17.82,
+            "delta_r": -0.85,
+            "total_r_slip": 17.6,
+            "delta_r_slip": -1.07,
+            "pf": 1.946,
+            "pf_slip": 1.923,
+            "wr_pct": 70.5
+          }
+        },
+        "after_6h": {
+          "p_lt_15pct": {
+            "early_cuts": 2,
+            "winners_killed": 0,
+            "losers_saved": 2,
+            "total_r": 19.12,
+            "delta_r": 0.45,
+            "total_r_slip": 19.08,
+            "delta_r_slip": 0.41,
+            "pf": 1.978,
+            "pf_slip": 1.974,
+            "wr_pct": 74.4
+          },
+          "p_lt_20pct": {
+            "early_cuts": 2,
+            "winners_killed": 0,
+            "losers_saved": 2,
+            "total_r": 19.12,
+            "delta_r": 0.45,
+            "total_r_slip": 19.08,
+            "delta_r_slip": 0.41,
+            "pf": 1.978,
+            "pf_slip": 1.974,
+            "wr_pct": 74.4
+          },
+          "p_lt_25pct": {
+            "early_cuts": 5,
+            "winners_killed": 1,
+            "losers_saved": 4,
+            "total_r": 18.79,
+            "delta_r": 0.12,
+            "total_r_slip": 18.69,
+            "delta_r_slip": 0.02,
+            "pf": 1.978,
+            "pf_slip": 1.968,
+            "wr_pct": 73.1
+          },
+          "p_lt_30pct": {
+            "early_cuts": 5,
+            "winners_killed": 1,
+            "losers_saved": 4,
+            "total_r": 18.79,
+            "delta_r": 0.12,
+            "total_r_slip": 18.69,
+            "delta_r_slip": 0.02,
+            "pf": 1.978,
+            "pf_slip": 1.968,
+            "wr_pct": 73.1
+          }
+        },
+        "after_12h": {
+          "p_lt_15pct": {
+            "early_cuts": 1,
+            "winners_killed": 0,
+            "losers_saved": 1,
+            "total_r": 18.83,
+            "delta_r": 0.17,
+            "total_r_slip": 18.81,
+            "delta_r_slip": 0.15,
+            "pf": 1.95,
+            "pf_slip": 1.948,
+            "wr_pct": 74.4
+          },
+          "p_lt_20pct": {
+            "early_cuts": 2,
+            "winners_killed": 0,
+            "losers_saved": 2,
+            "total_r": 19.15,
+            "delta_r": 0.49,
+            "total_r_slip": 19.11,
+            "delta_r_slip": 0.45,
+            "pf": 1.981,
+            "pf_slip": 1.977,
+            "wr_pct": 74.4
+          },
+          "p_lt_25pct": {
+            "early_cuts": 3,
+            "winners_killed": 1,
+            "losers_saved": 2,
+            "total_r": 17.85,
+            "delta_r": -0.82,
+            "total_r_slip": 17.79,
+            "delta_r_slip": -0.88,
+            "pf": 1.886,
+            "pf_slip": 1.88,
+            "wr_pct": 73.1
+          },
+          "p_lt_30pct": {
+            "early_cuts": 3,
+            "winners_killed": 1,
+            "losers_saved": 2,
+            "total_r": 17.85,
+            "delta_r": -0.82,
+            "total_r_slip": 17.79,
+            "delta_r_slip": -0.88,
+            "pf": 1.886,
+            "pf_slip": 1.88,
+            "wr_pct": 73.1
+          }
+        }
+      }
+    }
+  }
+}

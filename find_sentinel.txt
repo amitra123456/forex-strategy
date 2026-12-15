@@ -1,0 +1,44 @@
+with tab_sentinel:
+    from analysis.sentinel_alerts import get_sentinel_dashboard_summary
+    
+    st.markdown("""
+    <div style='display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1e293b; padding-bottom:8px; margin-bottom:14px;'>
+        <div>
+            <h3 style='margin:0; color:#f8fafc; font-weight:800; font-size:1.3rem;'>🚨 Sentinel Radar & Automated Retraining Monitor</h3>
+            <p style='margin:2px 0 0 0; color:#94a3b8; font-size:0.8rem;'>Continuous monitoring of Central Bank Policy Pivots, Canary Win Rate Drift (&lt;72%), and Volatility Regime Expansion (&gt;50%)</p>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    c_btn_l, c_btn_r = st.columns([4, 1])
+    with c_btn_r:
+        if st.button("🔄 Scan Sentinels Now", key="btn_refresh_sentinels", use_container_width=True):
+            st.rerun()
+
+    report = get_sentinel_dashboard_summary()
+    tot_alerts = report["total_alerts"]
+    macro = report["macro"]
+    canary = report["canary"]
+    vol = report["volatility"]
+
+    # Master Sentinel Alert Banner
+    if tot_alerts == 0:
+        st.markdown(f"""
+        <div style="background:#064e3b22; border:1px solid #059669; border-radius:8px; padding:12px 18px; margin-bottom:18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-size:1.4rem;">🟢</span>
+                    <div>
+                        <b style="color:#10b981; font-size:1.0rem;">ALL QUANTITATIVE SENTINELS NOMINAL</b>
+                        <div style="color:#94a3b8; font-size:0.8rem;">All 8 pairs are operating within calibrated statistical envelopes. No model retraining required.</div>
+                    </div>
+                </div>
+                <span class="badge-pill badge-bull" style="font-size:0.75rem;">Verified {report['timestamp']}</span>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+    else:
+        st.markdown(f"""
+        <div style="background:#7f1d1d22; border:1px solid #dc2626; border-radius:8px; padding:12px 18px; margin-bottom:18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:10px;">

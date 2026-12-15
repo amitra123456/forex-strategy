@@ -1,0 +1,384 @@
+"""
+GBP/USD SM1 Swing Alpha Bull/Bear Overlay Optimization
+======================================================
+Tests all combinations of MTF Bull/Bear overlays (D1, H4, H1, M15) on SM1 Swing Alpha:
+- Trend-following sweeps vs Counter-trend exhaustion sweeps
+- Multi-timeframe trend confluence (D1/H4/H1)
+- ML conviction threshold scaling (p_sm1, p_h1, p_h4, p_d1, p_sm3)
+- Evaluates In-Sample (<= 2025-12-24) and 100% Pure Blind OOS (2026-01-01 to 2026-10-01)
+"""
+
+import sys
+import os
+import joblib
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import warnings
+warnings.filterwarnings("ignore")
+
+if hasattr(sys.stdout, "reconfigure") and sys.stdout is not None:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if str(PROJECT_ROOT / "15m_system") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "15m_system"))
+
+MODELS_DIR = PROJECT_ROOT / "models" / "live"
+CAPITAL_BASE = 10000.0
+RISK_PCT = 0.01
+
+START_EVAL = pd.Timestamp("2025-10-01 00:00:00", tz="UTC")
+END_EVAL = pd.Timestamp("2026-10-01 23:59:59", tz="UTC")
+SPLIT_CUTOFF = pd.Timestamp("2025-12-24 23:59:59", tz="UTC")
+OOS_START = pd.Timestamp("2026-01-01 00:00:00", tz="UTC")
+
+def run_overlay_optimization():
+    print("=" * 85)
+    print("🔍 OPTIMIZING GBP/USD SM1 SWING ALPHA BULL/BEAR OVERLAYS")
+    print("=" * 85)
+
+    base_path = PROJECT_ROOT / "data" / "processed" / "gbpusd_mtf_features.parquet"
+    base_df = pd.read_parquet(base_path)
+    base_df["time"] = pd.to_datetime(base_df["time"], utc=True)
+    base_df.sort_values("time", inplace=True)
+    base_df.reset_index(drop=True, inplace=True)
+
+    if "volume" not in base_df.columns and "tick_volume" in base_df.columns:
+        base_df["volume"] = base_df["tick_volume"]
+
+    df = base_df.copy()
+
+    # Resample HTF
+    h1 = df.set_index("time").resample("1h").agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna().reset_index()
+    h1["h1_ema20"] = h1["close"].ewm(span=20, adjust=False).mean()
+    h1["h1_ema50"] = h1["close"].ewm(span=50, adjust=False).mean()
+    h1["h1_ema200"] = h1["close"].ewm(span=200, adjust=False).mean()
+    h1_tr = np.maximum(h1["high"] - h1["low"], np.maximum(abs(h1["high"] - h1["close"].shift(1)), abs(h1["low"] - h1["close"].shift(1))))
+    h1["h1_atr14"] = h1_tr.rolling(14).mean()
+    h1_delta = h1["close"].diff()
+    h1_gain = (h1_delta.where(h1_delta > 0, 0)).rolling(14).mean()
+    h1_loss = (-h1_delta.where(h1_delta < 0, 0)).rolling(14).mean()
+    h1["h1_rsi14"] = 100 - (100 / (1 + (h1_gain / (h1_loss + 1e-9))))
+    h1_macd = h1["close"].ewm(span=12, adjust=False).mean() - h1["close"].ewm(span=26, adjust=False).mean()
+    h1["h1_macd_hist"] = h1_macd - h1_macd.ewm(span=9, adjust=False).mean()
+    h1["h1_ret_4b"] = (h1["close"] / h1["close"].shift(4)) - 1.0
+    h1["h1_time_completed"] = h1["time"] + pd.Timedelta(hours=1)
+
+    h4 = df.set_index("time").resample("4h").agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna().reset_index()
+    h4["h4_ema20"] = h4["close"].ewm(span=20, adjust=False).mean()
+    h4["h4_ema50"] = h4["close"].ewm(span=50, adjust=False).mean()
+    h4["h4_ema200"] = h4["close"].ewm(span=200, adjust=False).mean()
+    h4_tr = np.maximum(h4["high"] - h4["low"], np.maximum(abs(h4["high"] - h4["close"].shift(1)), abs(h4["low"] - h4["close"].shift(1))))
+    h4["h4_atr14"] = h4_tr.rolling(14).mean()
+    h4_delta = h4["close"].diff()
+    h4_gain = (h4_delta.where(h4_delta > 0, 0)).rolling(14).mean()
+    h4_loss = (-h4_delta.where(h4_delta < 0, 0)).rolling(14).mean()
+    h4["h4_rsi14"] = 100 - (100 / (1 + (h4_gain / (h4_loss + 1e-9))))
+    h4_macd = h4["close"].ewm(span=12, adjust=False).mean() - h4["close"].ewm(span=26, adjust=False).mean()
+    h4["h4_macd_hist"] = h4_macd - h4_macd.ewm(span=9, adjust=False).mean()
+    h4["h4_ret_6b"] = (h4["close"] / h4["close"].shift(6)) - 1.0
+    h4["h4_time_completed"] = h4["time"] + pd.Timedelta(hours=4)
+
+    d1 = df.set_index("time").resample("1D").agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna().reset_index()
+    d1["d1_ema20"] = d1["close"].ewm(span=20, adjust=False).mean()
+    d1["d1_ema50"] = d1["close"].ewm(span=50, adjust=False).mean()
+    d1["d1_ema200"] = d1["close"].ewm(span=200, adjust=False).mean()
+    d1_tr = np.maximum(d1["high"] - d1["low"], np.maximum(abs(d1["high"] - d1["close"].shift(1)), abs(d1["low"] - d1["close"].shift(1))))
+    d1["d1_atr14"] = d1_tr.rolling(14).mean()
+    d1_delta = d1["close"].diff()
+    d1_gain = (d1_delta.where(d1_delta > 0, 0)).rolling(14).mean()
+    d1_loss = (-d1_delta.where(d1_delta < 0, 0)).rolling(14).mean()
+    d1["d1_rsi14"] = 100 - (100 / (1 + (d1_gain / (d1_loss + 1e-9))))
+    d1_macd = d1["close"].ewm(span=12, adjust=False).mean() - d1["close"].ewm(span=26, adjust=False).mean()
+    d1["d1_macd_hist"] = d1_macd - d1_macd.ewm(span=9, adjust=False).mean()
+    d1["d1_ret_5d"] = (d1["close"] / d1["close"].shift(5)) - 1.0
+    d1["d1_ret_20d"] = (d1["close"] / d1["close"].shift(20)) - 1.0
+    d1["d1_time_completed"] = d1["time"] + pd.Timedelta(days=1)
+
+    h1_cols = ["h1_time_completed", "h1_ema20", "h1_ema50", "h1_ema200", "h1_atr14", "h1_rsi14", "h1_macd_hist", "h1_ret_4b"]
+    h4_cols = ["h4_time_completed", "h4_ema20", "h4_ema50", "h4_ema200", "h4_atr14", "h4_rsi14", "h4_macd_hist", "h4_ret_6b"]
+    d1_cols = ["d1_time_completed", "d1_ema20", "d1_ema50", "d1_ema200", "d1_atr14", "d1_rsi14", "d1_macd_hist", "d1_ret_5d", "d1_ret_20d"]
+
+    cols_to_drop = [c for c in (h1_cols + h4_cols + d1_cols) if c in df.columns and c != "time"]
+    df = df.drop(columns=cols_to_drop, errors="ignore")
+
+    df["time"] = pd.to_datetime(df["time"], utc=True).astype("datetime64[us, UTC]")
+    h1["h1_time_completed"] = pd.to_datetime(h1["h1_time_completed"], utc=True).astype("datetime64[us, UTC]")
+    h4["h4_time_completed"] = pd.to_datetime(h4["h4_time_completed"], utc=True).astype("datetime64[us, UTC]")
+    d1["d1_time_completed"] = pd.to_datetime(d1["d1_time_completed"], utc=True).astype("datetime64[us, UTC]")
+
+    merged = pd.merge_asof(df.sort_values("time"), h1[h1_cols].sort_values("h1_time_completed"), left_on="time", right_on="h1_time_completed", direction="backward")
+    merged = pd.merge_asof(merged.sort_values("time"), h4[h4_cols].sort_values("h4_time_completed"), left_on="time", right_on="h4_time_completed", direction="backward")
+    merged = pd.merge_asof(merged.sort_values("time"), d1[d1_cols].sort_values("d1_time_completed"), left_on="time", right_on="d1_time_completed", direction="backward")
+
+    # Features
+    h = merged['high'].values; l = merged['low'].values; c = merged['close'].values; o = merged['open'].values; v = merged['volume'].values
+    bar_range = np.maximum(h - l, 1e-9)
+    merged['body_ratio'] = np.abs(c - o) / bar_range
+    merged['upper_wick_ratio'] = (h - np.maximum(o, c)) / bar_range
+    merged['lower_wick_ratio'] = (np.minimum(o, c) - l) / bar_range
+    merged['close_loc'] = (c - l) / bar_range
+    tr = np.maximum(h[1:] - l[1:], np.maximum(abs(h[1:] - c[:-1]), abs(l[1:] - c[:-1])))
+    merged['atr_15'] = pd.Series(tr, index=merged.index[1:]).rolling(14).mean().bfill()
+    merged['atr_ratio'] = merged['atr_15'] / merged['atr_15'].rolling(96).mean().bfill()
+    merged['ema_50'] = merged['close'].ewm(span=50, adjust=False).mean()
+    merged['ema_200'] = merged['close'].ewm(span=200, adjust=False).mean()
+    merged['dist_ema_50'] = (merged['close'] - merged['ema_50']) / (merged['atr_15'] + 1e-9)
+    merged['dist_ema_200'] = (merged['close'] - merged['ema_200']) / (merged['atr_15'] + 1e-9)
+    merged['mtf_mom_1h'] = (merged['close'] - merged['close'].shift(4)) / (merged['atr_15'] + 1e-9)
+    merged['mtf_mom_4h'] = (merged['close'] - merged['close'].shift(16)) / (merged['atr_15'] + 1e-9)
+    delta = merged['close'].diff()
+    gain = (delta.where(delta > 0, 0)).rolling(14).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(14).mean()
+    merged['rsi_14'] = 100 - (100 / (1 + gain / (loss + 1e-9)))
+
+    typ_price = (h + l + c) / 3.0
+    pv = typ_price * v
+    merged['vwap'] = pd.Series(pv, index=merged.index).rolling(96).sum() / (pd.Series(v, index=merged.index).rolling(96).sum() + 1e-9)
+    merged['dist_daily_vwap'] = (merged['close'] - merged['vwap']) / (merged['atr_15'] + 1e-9)
+
+    rolling_high_20 = pd.Series(h, index=merged.index).shift(1).rolling(20).max()
+    rolling_low_20 = pd.Series(l, index=merged.index).shift(1).rolling(20).min()
+    merged['long_sweep_depth'] = np.maximum(0.0, (rolling_low_20 - l) / (merged['atr_15'] + 1e-9))
+    merged['is_long_sweep'] = ((l < rolling_low_20) & (c > rolling_low_20) & (merged['long_sweep_depth'] >= 0.06)).astype(int)
+    merged['short_sweep_depth'] = np.maximum(0.0, (h - rolling_high_20) / (merged['atr_15'] + 1e-9))
+    merged['is_short_sweep'] = ((h > rolling_high_20) & (c < rolling_high_20) & (merged['short_sweep_depth'] >= 0.06)).astype(int)
+
+    for col in ['dxy_ret_1d', 'us_2y_z252', 'vix_z', 'us_de_2y_spread_z252']:
+        if col not in merged.columns: merged[col] = 0.0
+
+    eval_mask = (merged["time"] >= START_EVAL) & (merged["time"] <= END_EVAL)
+    test_df = merged[eval_mask].copy().reset_index(drop=True)
+    N = len(test_df)
+
+    sm1_long = joblib.load(MODELS_DIR / "GBPUSD_SM1_LONG.pkl")
+    sm1_short = joblib.load(MODELS_DIR / "GBPUSD_SM1_SHORT.pkl")
+    sm1_cfg = joblib.load(MODELS_DIR / "GBPUSD_SM1_config.pkl")
+    sm1_features = sm1_cfg.get("features", [
+        'lower_wick_ratio', 'upper_wick_ratio', 'body_ratio', 'close_loc',
+        'long_sweep_depth', 'short_sweep_depth', 'atr_ratio',
+        'dist_ema_50', 'dist_ema_200', 'mtf_mom_1h', 'mtf_mom_4h',
+        'rsi_14', 'dist_daily_vwap', 'cvd_16', 'vol_z',
+        'dist_asian_hi', 'dist_asian_lo', 'hour_sin', 'hour_cos',
+        'is_london', 'is_ny', 'is_asia', 'dxy_ret_1d', 'us_2y_z252', 'vix_z'
+    ])
+    sm3_model = joblib.load(PROJECT_ROOT / "15m_system" / "models" / "live" / "m3_gbpusd.pkl")
+    sm3_features = ['us_de_2y_spread_z252', 'dxy_ret_1d', 'vix_z']
+    mtf_bundle = joblib.load(MODELS_DIR / "GBPUSD_MTF_models.joblib")
+
+    for col in sm1_features:
+        if col not in test_df.columns: test_df[col] = 0.0
+
+    test_df["p_sm1_l"] = sm1_long.predict(test_df[sm1_features])
+    test_df["p_sm1_s"] = sm1_short.predict(test_df[sm1_features])
+
+    df_m3_in = pd.DataFrame({
+        'us_de_2y_spread_z252': test_df['us_2y_z252'],
+        'dxy_ret_1d': test_df['dxy_ret_1d'],
+        'vix_z': test_df['vix_z']
+    })
+    test_df["p_sm3"] = sm3_model.predict_proba(df_m3_in[sm3_features])[:, 1]
+
+    b = mtf_bundle
+    for col in b["d1_features"] + b["h4_features"] + b["h1_features"] + b["m15_features"]:
+        if col not in test_df.columns: test_df[col] = 0.0
+
+    test_df["p_d1"] = b["clf_d1"].predict_proba(test_df[b["d1_features"]].values)[:, 1]
+    test_df["p_h4"] = b["clf_h4"].predict_proba(test_df[b["h4_features"]].values)[:, 1]
+    test_df["p_h1"] = b["clf_h1"].predict_proba(test_df[b["h1_features"]].values)[:, 1]
+    test_df["p_m15"] = b["clf_m15"].predict_proba(test_df[b["m15_features"]].values)[:, 1]
+
+    test_df["d1_dir"] = np.where(test_df["p_d1"] >= 0.50, "BULL", "BEAR")
+    test_df["h4_dir"] = np.where(test_df["p_h4"] >= 0.50, "BULL", "BEAR")
+    test_df["h1_dir"] = np.where(test_df["p_h1"] >= 0.50, "BULL", "BEAR")
+    test_df["m15_dir"] = np.where(test_df["p_m15"] >= 0.50, "BULL", "BEAR")
+
+    times = test_df["time"].values
+    opens = test_df["open"].values
+    highs = test_df["high"].values
+    lows = test_df["low"].values
+    closes = test_df["close"].values
+    atrs = (test_df["atr_15"].values * 10000.0)
+
+    p_sm1_l = test_df["p_sm1_l"].values
+    p_sm1_s = test_df["p_sm1_s"].values
+    p_sm3 = test_df["p_sm3"].values
+    p_h1 = test_df["p_h1"].values
+    p_h4 = test_df["p_h4"].values
+    p_d1 = test_df["p_d1"].values
+
+    d1_dir = test_df["d1_dir"].values
+    h4_dir = test_df["h4_dir"].values
+    h1_dir = test_df["h1_dir"].values
+
+    is_l_sweep = test_df["is_long_sweep"].values
+    is_s_sweep = test_df["is_short_sweep"].values
+    low_wicks = test_df["lower_wick_ratio"].values
+    up_wicks = test_df["upper_wick_ratio"].values
+    vwap_dists = test_df["dist_daily_vwap"].values
+    hours_utc = test_df["time"].dt.hour.values
+
+    # Base sweep conditions
+    base_long_mask = (
+        is_l_sweep & (p_sm1_l >= 0.43) & (p_sm3 >= 0.40) &
+        (low_wicks >= 0.30) & (vwap_dists <= 0.20) &
+        (hours_utc >= 6) & (hours_utc <= 18)
+    )
+    base_short_mask = (
+        is_s_sweep & (p_sm1_s >= 0.43) & (p_sm3 >= 0.40) &
+        (up_wicks >= 0.30) & (vwap_dists >= -0.20) &
+        (hours_utc >= 6) & (hours_utc <= 18)
+    )
+
+    print(f"Total Raw Sweep Triggers across 1 Year: Long = {base_long_mask.sum()}, Short = {base_short_mask.sum()}")
+
+    # Define overlays to evaluate
+    overlays = {
+        "1. Current Baseline (H1 Sniper Overlay: p_h1 >= 0.52 / <= 0.48)": {
+            "long": lambda i: p_h1[i] >= 0.52,
+            "short": lambda i: p_h1[i] <= 0.48
+        },
+        "2. Strict H1 Momentum Overlay (p_h1 >= 0.55 / <= 0.45)": {
+            "long": lambda i: p_h1[i] >= 0.55,
+            "short": lambda i: p_h1[i] <= 0.45
+        },
+        "3. D1 Trend-Aligned Overlay (With Daily Trend: D1 BULL for Long / BEAR for Short)": {
+            "long": lambda i: d1_dir[i] == "BULL",
+            "short": lambda i: d1_dir[i] == "BEAR"
+        },
+        "4. D1 Counter-Trend (Exhaustion Fade: D1 BEAR for Long / BULL for Short)": {
+            "long": lambda i: d1_dir[i] == "BEAR",
+            "short": lambda i: d1_dir[i] == "BULL"
+        },
+        "5. H4 Trend-Aligned Overlay (H4 BULL for Long / BEAR for Short)": {
+            "long": lambda i: h4_dir[i] == "BULL",
+            "short": lambda i: h4_dir[i] == "BEAR"
+        },
+        "6. H4 Counter-Trend (Exhaustion Fade: H4 BEAR for Long / BULL for Short)": {
+            "long": lambda i: h4_dir[i] == "BEAR",
+            "short": lambda i: h4_dir[i] == "BULL"
+        },
+        "7. Multi-Timeframe Confluence (H4 Bull + H1 Bull for Long / H4 Bear + H1 Bear for Short)": {
+            "long": lambda i: (h4_dir[i] == "BULL") and (p_h1[i] >= 0.52),
+            "short": lambda i: (h4_dir[i] == "BEAR") and (p_h1[i] <= 0.48)
+        },
+        "8. Exhaustion Sweep Overlay (D1 Counter-Trend + H1 Sniper Reversal Trigger)": {
+            "long": lambda i: (d1_dir[i] == "BEAR") and (p_h1[i] >= 0.52),
+            "short": lambda i: (d1_dir[i] == "BULL") and (p_h1[i] <= 0.48)
+        },
+        "9. High Alpha Score (p_sm1 >= 0.48 + H1 Sniper)": {
+            "long": lambda i: (p_sm1_l[i] >= 0.48) and (p_h1[i] >= 0.52),
+            "short": lambda i: (p_sm1_s[i] >= 0.48) and (p_h1[i] <= 0.48)
+        },
+        "10. Elite Confluence (p_sm1 >= 0.45 + p_sm3 >= 0.45 + H1 Sniper)": {
+            "long": lambda i: (p_sm1_l[i] >= 0.45) and (p_sm3[i] >= 0.45) and (p_h1[i] >= 0.52),
+            "short": lambda i: (p_sm1_s[i] >= 0.45) and (p_sm3[i] >= 0.45) and (p_h1[i] <= 0.48)
+        }
+    }
+
+    results = []
+
+    for name, fn in overlays.items():
+        last_exit = -1
+        sl_mult = 1.0; tp_mult = 3.0; max_hold = 80
+        trades = []
+
+        for i in range(N - 1):
+            if i <= last_exit: continue
+            
+            sig = None
+            if base_long_mask[i] and fn["long"](i):
+                sig = "BUY"
+            elif base_short_mask[i] and fn["short"](i):
+                sig = "SELL"
+
+            if sig is None: continue
+
+            entry_idx = i + 1
+            entry_p = opens[entry_idx]
+            atr_pips = atrs[i] if atrs[i] > 0 else 15.0
+            sl_pips = (sl_mult * atr_pips) + 2.0
+            tp_pips = tp_mult * atr_pips
+
+            sl_p = entry_p - (sl_pips / 10000.0) if sig == "BUY" else entry_p + (sl_pips / 10000.0)
+            tp_p = entry_p + (tp_pips / 10000.0) if sig == "BUY" else entry_p - (tp_pips / 10000.0)
+
+            exit_p = None; exit_reason = None; exit_idx = None
+            for k in range(entry_idx, min(entry_idx + max_hold, N)):
+                h_k = highs[k]; l_k = lows[k]
+                if sig == "BUY":
+                    if l_k <= sl_p: exit_p = sl_p; exit_reason = "SL"; exit_idx = k; break
+                    elif h_k >= tp_p: exit_p = tp_p; exit_reason = "TP"; exit_idx = k; break
+                else:
+                    if h_k >= sl_p: exit_p = sl_p; exit_reason = "SL"; exit_idx = k; break
+                    elif l_k <= tp_p: exit_p = tp_p; exit_reason = "TP"; exit_idx = k; break
+
+            if exit_p is None:
+                exit_idx = min(entry_idx + max_hold - 1, N - 1)
+                exit_p = closes[exit_idx]; exit_reason = "EXPIRY"
+
+            pnl_pips = (exit_p - entry_p) * 10000.0 if sig == "BUY" else (entry_p - exit_p) * 10000.0
+            pnl_r = pnl_pips / sl_pips
+            pnl_dollar = pnl_r * (CAPITAL_BASE * RISK_PCT)
+
+            entry_dt = pd.to_datetime(times[entry_idx], utc=True)
+            trades.append({
+                "entry_time": entry_dt,
+                "pnl_dollar": pnl_dollar,
+                "pnl_r": pnl_r,
+                "is_oos": entry_dt >= OOS_START
+            })
+            last_exit = exit_idx + 1
+
+        tdf = pd.DataFrame(trades)
+        if len(tdf) == 0:
+            results.append({"name": name, "trades_1y": 0, "wr_1y": 0, "pf_1y": 0, "net_1y": 0, "trades_oos": 0, "wr_oos": 0, "pf_oos": 0, "net_oos": 0})
+            continue
+
+        w_1y = tdf[tdf["pnl_dollar"] > 0]
+        l_1y = tdf[tdf["pnl_dollar"] <= 0]
+        gp_1y = w_1y["pnl_dollar"].sum(); gl_1y = abs(l_1y["pnl_dollar"].sum())
+        pf_1y = gp_1y / gl_1y if gl_1y > 0 else 99.0
+        wr_1y = len(w_1y) / len(tdf) * 100.0
+        net_1y = tdf["pnl_dollar"].sum()
+
+        tdf_oos = tdf[tdf["is_oos"]]
+        if len(tdf_oos) > 0:
+            w_oos = tdf_oos[tdf_oos["pnl_dollar"] > 0]
+            l_oos = tdf_oos[tdf_oos["pnl_dollar"] <= 0]
+            gp_oos = w_oos["pnl_dollar"].sum(); gl_oos = abs(l_oos["pnl_dollar"].sum())
+            pf_oos = gp_oos / gl_oos if gl_oos > 0 else 99.0
+            wr_oos = len(w_oos) / len(tdf_oos) * 100.0
+            net_oos = tdf_oos["pnl_dollar"].sum()
+        else:
+            wr_oos = 0; pf_oos = 0; net_oos = 0
+
+        results.append({
+            "name": name,
+            "trades_1y": len(tdf),
+            "wr_1y": wr_1y,
+            "pf_1y": pf_1y,
+            "net_1y": net_1y,
+            "trades_oos": len(tdf_oos),
+            "wr_oos": wr_oos,
+            "pf_oos": pf_oos,
+            "net_oos": net_oos
+        })
+
+    res_df = pd.DataFrame(results)
+    print("\n" + "=" * 115)
+    print(f"{'OVERLAY CONFIGURATION':<60} | {'1-YEAR (TR / WR / PF / NET)':<28} | {'2026 OOS (TR / WR / PF / NET)'}")
+    print("=" * 115)
+    for _, r in res_df.iterrows():
+        print(f"{r['name']:<60} | {r['trades_1y']:>2} tr | {r['wr_1y']:>4.1f}% | {r['pf_1y']:>4.2f} | +${r['net_1y']:>7.2f} | {r['trades_oos']:>2} tr | {r['wr_oos']:>4.1f}% | {r['pf_oos']:>4.2f} | +${r['net_oos']:>7.2f}")
+    print("=" * 115)
+
+if __name__ == "__main__":
+    run_overlay_optimization()

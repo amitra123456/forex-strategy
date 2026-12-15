@@ -1,0 +1,12 @@
+{
+  "mean_auc": 0.5216,
+  "fold_aucs": [
+    0.5054,
+    0.5073,
+    0.5293,
+    0.539,
+    0.527
+  ],
+  "training_candidates": 47723,
+  "baseline_win_rate_pct": 60.04
+}

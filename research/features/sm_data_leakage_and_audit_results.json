@@ -1,0 +1,287 @@
+{
+  "timestamp": "2026-10-08T02:03:34.373044+00:00",
+  "lookahead_detected": false,
+  "neighborhood_results": [
+    {
+      "t_sm1": 0.42,
+      "t_sm3": 0.42,
+      "raw_trades": 2272,
+      "raw_wr": 42.6,
+      "raw_pf": 0.99,
+      "raw_net_r": -9.55,
+      "sess_trades": 955,
+      "sess_wr": 43.4,
+      "sess_pf": 1.03,
+      "sess_net_r": 16.81
+    },
+    {
+      "t_sm1": 0.42,
+      "t_sm3": 0.43,
+      "raw_trades": 1906,
+      "raw_wr": 42.2,
+      "raw_pf": 0.98,
+      "raw_net_r": -23.17,
+      "sess_trades": 741,
+      "sess_wr": 43.9,
+      "sess_pf": 1.05,
+      "sess_net_r": 19.31
+    },
+    {
+      "t_sm1": 0.42,
+      "t_sm3": 0.44,
+      "raw_trades": 1321,
+      "raw_wr": 41.6,
+      "raw_pf": 0.96,
+      "raw_net_r": -31.16,
+      "sess_trades": 459,
+      "sess_wr": 44.7,
+      "sess_pf": 1.11,
+      "sess_net_r": 26.64
+    },
+    {
+      "t_sm1": 0.43,
+      "t_sm3": 0.42,
+      "raw_trades": 1499,
+      "raw_wr": 43.2,
+      "raw_pf": 1.01,
+      "raw_net_r": 6.14,
+      "sess_trades": 566,
+      "sess_wr": 44.0,
+      "sess_pf": 1.05,
+      "sess_net_r": 14.5
+    },
+    {
+      "t_sm1": 0.43,
+      "t_sm3": 0.43,
+      "raw_trades": 1276,
+      "raw_wr": 42.6,
+      "raw_pf": 0.98,
+      "raw_net_r": -13.49,
+      "sess_trades": 438,
+      "sess_wr": 44.3,
+      "sess_pf": 1.05,
+      "sess_net_r": 11.28
+    },
+    {
+      "t_sm1": 0.43,
+      "t_sm3": 0.44,
+      "raw_trades": 908,
+      "raw_wr": 42.1,
+      "raw_pf": 0.97,
+      "raw_net_r": -14.61,
+      "sess_trades": 276,
+      "sess_wr": 45.7,
+      "sess_pf": 1.14,
+      "sess_net_r": 20.15
+    },
+    {
+      "t_sm1": 0.44,
+      "t_sm3": 0.42,
+      "raw_trades": 949,
+      "raw_wr": 43.9,
+      "raw_pf": 1.03,
+      "raw_net_r": 16.36,
+      "sess_trades": 307,
+      "sess_wr": 46.6,
+      "sess_pf": 1.14,
+      "sess_net_r": 21.72
+    },
+    {
+      "t_sm1": 0.44,
+      "t_sm3": 0.43,
+      "raw_trades": 830,
+      "raw_wr": 43.9,
+      "raw_pf": 1.02,
+      "raw_net_r": 10.84,
+      "sess_trades": 243,
+      "sess_wr": 46.9,
+      "sess_pf": 1.13,
+      "sess_net_r": 16.97
+    },
+    {
+      "t_sm1": 0.44,
+      "t_sm3": 0.44,
+      "raw_trades": 606,
+      "raw_wr": 44.4,
+      "raw_pf": 1.05,
+      "raw_net_r": 17.34,
+      "sess_trades": 152,
+      "sess_wr": 47.4,
+      "sess_pf": 1.18,
+      "sess_net_r": 14.5
+    },
+    {
+      "t_sm1": 0.45,
+      "t_sm3": 0.42,
+      "raw_trades": 597,
+      "raw_wr": 44.7,
+      "raw_pf": 1.07,
+      "raw_net_r": 21.25,
+      "sess_trades": 177,
+      "sess_wr": 50.3,
+      "sess_pf": 1.27,
+      "sess_net_r": 23.61
+    },
+    {
+      "t_sm1": 0.45,
+      "t_sm3": 0.43,
+      "raw_trades": 531,
+      "raw_wr": 44.4,
+      "raw_pf": 1.04,
+      "raw_net_r": 12.38,
+      "sess_trades": 141,
+      "sess_wr": 49.6,
+      "sess_pf": 1.22,
+      "sess_net_r": 15.75
+    },
+    {
+      "t_sm1": 0.45,
+      "t_sm3": 0.44,
+      "raw_trades": 400,
+      "raw_wr": 43.5,
+      "raw_pf": 1.01,
+      "raw_net_r": 2.14,
+      "sess_trades": 87,
+      "sess_wr": 51.7,
+      "sess_pf": 1.39,
+      "sess_net_r": 16.07
+    }
+  ],
+  "yearly_results": [
+    {
+      "Year": 2016,
+      "Raw_Trades": 8,
+      "Raw_WR": "37.5%",
+      "Raw_PF": 0.83,
+      "Raw_Net_R": -0.83,
+      "Sess_Trades": 2,
+      "Sess_WR": "50.0%",
+      "Sess_PF": 1.39,
+      "Sess_Net_R": 0.39
+    },
+    {
+      "Year": 2017,
+      "Raw_Trades": 63,
+      "Raw_WR": "44.4%",
+      "Raw_PF": 1.05,
+      "Raw_Net_R": 1.76,
+      "Sess_Trades": 20,
+      "Sess_WR": "40.0%",
+      "Sess_PF": 0.84,
+      "Sess_Net_R": -1.95
+    },
+    {
+      "Year": 2018,
+      "Raw_Trades": 64,
+      "Raw_WR": "34.4%",
+      "Raw_PF": 0.72,
+      "Raw_Net_R": -11.13,
+      "Sess_Trades": 14,
+      "Sess_WR": "50.0%",
+      "Sess_PF": 1.39,
+      "Sess_Net_R": 2.72
+    },
+    {
+      "Year": 2019,
+      "Raw_Trades": 49,
+      "Raw_WR": "51.0%",
+      "Raw_PF": 1.21,
+      "Raw_Net_R": 4.87,
+      "Sess_Trades": 8,
+      "Sess_WR": "25.0%",
+      "Sess_PF": 0.27,
+      "Sess_Net_R": -4.41
+    },
+    {
+      "Year": 2020,
+      "Raw_Trades": 58,
+      "Raw_WR": "37.9%",
+      "Raw_PF": 0.82,
+      "Raw_Net_R": -6.24,
+      "Sess_Trades": 15,
+      "Sess_WR": "40.0%",
+      "Sess_PF": 0.76,
+      "Sess_Net_R": -2.13
+    },
+    {
+      "Year": 2021,
+      "Raw_Trades": 58,
+      "Raw_WR": "34.5%",
+      "Raw_PF": 0.75,
+      "Raw_Net_R": -9.05,
+      "Sess_Trades": 13,
+      "Sess_WR": "23.1%",
+      "Sess_PF": 0.47,
+      "Sess_Net_R": -4.68
+    },
+    {
+      "Year": 2022,
+      "Raw_Trades": 63,
+      "Raw_WR": "42.9%",
+      "Raw_PF": 0.99,
+      "Raw_Net_R": -0.44,
+      "Sess_Trades": 16,
+      "Sess_WR": "50.0%",
+      "Sess_PF": 1.15,
+      "Sess_Net_R": 1.17
+    },
+    {
+      "Year": 2023,
+      "Raw_Trades": 71,
+      "Raw_WR": "43.7%",
+      "Raw_PF": 1.0,
+      "Raw_Net_R": 0.14,
+      "Sess_Trades": 18,
+      "Sess_WR": "61.1%",
+      "Sess_PF": 2.1,
+      "Sess_Net_R": 7.73
+    },
+    {
+      "Year": 2024,
+      "Raw_Trades": 58,
+      "Raw_WR": "60.3%",
+      "Raw_PF": 2.09,
+      "Raw_Net_R": 24.73,
+      "Sess_Trades": 21,
+      "Sess_WR": "66.7%",
+      "Sess_PF": 2.78,
+      "Sess_Net_R": 12.44
+    },
+    {
+      "Year": 2025,
+      "Raw_Trades": 63,
+      "Raw_WR": "54.0%",
+      "Raw_PF": 1.52,
+      "Raw_Net_R": 15.13,
+      "Sess_Trades": 15,
+      "Sess_WR": "53.3%",
+      "Sess_PF": 1.59,
+      "Sess_Net_R": 4.11
+    },
+    {
+      "Year": 2026,
+      "Raw_Trades": 51,
+      "Raw_WR": "43.1%",
+      "Raw_PF": 0.94,
+      "Raw_Net_R": -1.6,
+      "Sess_Trades": 10,
+      "Sess_WR": "40.0%",
+      "Sess_PF": 0.85,
+      "Sess_Net_R": -0.89
+    }
+  ],
+  "raw_oos_total": {
+    "trades": 606,
+    "wr": 44.4,
+    "pf": 1.05,
+    "net_r": 17.34,
+    "max_dd": 35.56
+  },
+  "sess_oos_total": {
+    "trades": 152,
+    "wr": 47.4,
+    "pf": 1.18,
+    "net_r": 14.5,
+    "max_dd": 13.22
+  }
+}
